@@ -49,14 +49,6 @@ Palantir made the role famous. Today AI companies look for it everywhere, becaus
 
 ---
 
-### Other meanings of FDE
-
-- **Fiesta de egresados**: informal Spanish for a graduation party, common in the Southern Cone.
-- **Fault Detection and Exclusion**: a GPS/aviation function, linked to RAIM, that detects and removes a faulty satellite so navigation can continue.
-- Not to be confused with **FED**, the SAT's electronic refund form in Mexico.
-
----
-
 Embedded, not distant.
 Shipping, not presenting.
 Staying until it lives.
