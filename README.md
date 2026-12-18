@@ -49,6 +49,12 @@ Palantir made the role famous. Today AI companies look for it everywhere, becaus
 
 ---
 
+## Profile
+
+📄 [Cristian Sifuentes · Forward Deployed Engineer (CV, PDF)](Cristian_Sifuentes_Final.pdf)
+
+---
+
 Embedded, not distant.
 Shipping, not presenting.
 Staying until it lives.
