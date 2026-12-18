@@ -55,6 +55,17 @@ Palantir made the role famous. Today AI companies look for it everywhere, becaus
 
 ---
 
+## Materials
+
+| File | What it is |
+|---|---|
+| 🗺️ [Plan estratégico FDE v2 (PDF)](Plan-estrategico-FDE-v2.pdf) | Ten-station route from intent to a closed task: understand people first, pick the right-sized solution, then build, harden and measure |
+| 🧰 [Kit FDE (Excel)](Kit-FDE.xlsx) | Working templates that accompany the plan |
+| 🤖 [Agente de reclamos · piloto (notebook)](agente-reclamos-piloto.ipynb) | The pilot: implements the complaints-agent spec and architecture on simulated online-store data |
+| 🔀 [Posventa con agente de reclamos (n8n workflow)](posventa-agente-reclamos.n8n.json) | The same agent as an n8n flow: classifier, Claude agent, memory and tools. Import it into n8n |
+
+---
+
 Embedded, not distant.
 Shipping, not presenting.
 Staying until it lives.
