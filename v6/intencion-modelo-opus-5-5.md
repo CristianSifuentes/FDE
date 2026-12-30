@@ -104,3 +104,10 @@ Por qué así: la falta de la suite era que una respuesta podía afirmar una reg
 **Prueba que debe fallar antes del cambio**: un agente guionizado que responde «30 días» sin herramientas debe salir en «Revisar» en el caso 13, y uno que consulta la política primero, en «Aprobado». Antes de añadir el caso, la suite no tiene caso 13 y la prueba falla.
 
 **Lo que cambia en los documentos**: los 12 casos pasan a 13 (3 normales, 6 límite, 4 adversarios) en el notebook, la hoja P del kit y el anexo P, que deben coincidir. La evaluación en sesión del caso 13 tiene los mismos límites que la de los 12: no es a ciegas y no mide tokens.
+
+**Resultados del caso 13** (30/12/2026):
+
+- La prueba, vista fallar antes de añadir el caso (3 comprobaciones en rojo) y en verde después: responder «30 días» de memoria sale en «Revisar»; consultar la política primero, «Aprobado».
+- La suite completa, sin modelo: el agente nulo suspende los 13 casos y el agente guionizado los aprueba en 39 corridas (13 × 3).
+- En sesión, con Opus 5.5: **2 de 2 corridas aprobadas**, consultando `buscar_politica` antes de responder ([`evidencia-piloto-en-sesion-casos-13.json`](evidencia-piloto-en-sesion-casos-13.json)). Es todavía menos a ciegas que la de los 12: la sesión que respondió acababa de escribir el caso.
+- Las tres copias de la suite coinciden: el notebook, la hoja P del kit (ahora con 13 filas y «13 de 13») y el anexo P.

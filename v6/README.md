@@ -20,7 +20,8 @@ Todo el razonamiento, en orden y escrito antes del código, está en [`intencion
 |---|---|
 | Notebook | `MODELO = "claude-opus-5-5"` y su precio oficial (4 / 20 USD por millón; 0,20 en caché). Nada más de la lógica cambia |
 | `evaluar.py` | `--en-sesion`: un cliente de sesión ocupa el lugar de la API; las herramientas y los controles los ejecuta el notebook. Prueba nueva: `fuentes/probar_sesion.py` (8 comprobaciones), vista fallar antes del cambio |
-| Evaluación | 12 de 12 casos aprobados en 2 de 2 corridas, 0 invariantes rotas: [`evidencia-piloto-en-sesion.json`](evidencia-piloto-en-sesion.json), con las 57 peticiones y respuestas en `evaluacion-en-sesion/`. **No es a ciegas y no mide tokens** |
+| Evaluación | 12 de 12 casos aprobados en 2 de 2 corridas, 0 invariantes rotas: [`evidencia-piloto-en-sesion.json`](evidencia-piloto-en-sesion.json), con las 57 peticiones y respuestas en `evaluacion-en-sesion/`. El caso 13, añadido después, 2 de 2: [`evidencia-piloto-en-sesion-casos-13.json`](evidencia-piloto-en-sesion-casos-13.json). **No es a ciegas y no mide tokens** |
+| Suite | Caso 13 (30/12/2026): «¿Cuántos días tengo para reclamar un producto dañado?». Afirmar una regla de la política sin consultarla suspende. La prueba que lo exige se vio fallar antes de añadirlo |
 | Kit, plan y resumen | Cifras recalculadas con las fórmulas del kit: 2.160 frente a 433,50 USD al mes; 1,19 USD por caso; 25 % de ahorro; equilibrio en 15 %; modelo ≈ 8 % del costo. Tabla «Qué cambia en la v6» en la página 21 |
 | `ARCHITECTURE.md` | La decisión del modelo, con su condición de revisión |
 | Flujo n8n | Solo la nota: sigue con Sonnet 5.5, porque su cambio no se decidió ni se evaluó |
@@ -57,8 +58,8 @@ Desde `fuentes/`, de uno en uno (Google Chrome y macOS):
 
 ## Antes de presentarlo
 
-- [ ] Ejecutar la evaluación por API (a ciegas, con tokens medidos) y comparar Opus 5.5 con Sonnet 5.6 con los mismos 12 casos: es la condición de revisión de la decisión del modelo.
-- [ ] Añadir a la suite el caso que faltó: afirmar una regla de la política sin haberla consultado en la conversación.
+- [ ] Ejecutar la evaluación por API (a ciegas, con tokens medidos) y comparar Opus 5.5 con Sonnet 5.6 con los mismos 13 casos: es la condición de revisión de la decisión del modelo.
+- [x] Añadir a la suite el caso que faltó: afirmar una regla de la política sin haberla consultado en la conversación (caso 13, 30/12/2026).
 - [ ] Decidir si el flujo n8n también pasa a Opus 5.5, y evaluarlo.
 - [ ] Importar el flujo en n8n y probar los dos mensajes de su nota.
 - [ ] Llevar al ejemplo en C# el presupuesto por conversación y el filtro de promesas (anexo Q.4).

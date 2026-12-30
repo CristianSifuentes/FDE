@@ -82,7 +82,7 @@ El tercero todavía no se cumple: la política está copiada en el notebook y en
 | Firma única para toda compensación | Automática bajo un monto | Empezar seguro; revisar con datos | Haya 200 propuestas revisadas, con su tasa de rechazo |
 | Escalar si falla el proveedor | Reintentar u otro proveedor | Simple y visible | Los escalados por caída superen lo que el equipo puede atender |
 | Haiku 5.5 clasifica; Sonnet investiga | Un solo modelo | Cada tarea paga lo que necesita | Cambie el modelo o su precio: se repite la evaluación |
-| **v6 · El agente del notebook usa Claude Opus 5.5** (decisor, 30/12/2026) | Seguir con Sonnet 5.6 (la mitad de precio por token) | Se evalúa desde la sesión de Claude Code, que corre con Opus 5.5, sin depender aún de una cuenta de API. Cuesta el doble en modelo: el costo por caso pasa de 1,15 a 1,19 USD | Se ejecute la evaluación por API: se comparan Opus 5.5 y Sonnet 5.6 con los mismos 12 casos |
+| **v6 · El agente del notebook usa Claude Opus 5.5** (decisor, 30/12/2026) | Seguir con Sonnet 5.6 (la mitad de precio por token) | Se evalúa desde la sesión de Claude Code, que corre con Opus 5.5, sin depender aún de una cuenta de API. Cuesta el doble en modelo: el costo por caso pasa de 1,15 a 1,19 USD | Se ejecute la evaluación por API: se comparan Opus 5.5 y Sonnet 5.6 con los mismos 13 casos |
 
 Desde la v6 el notebook usa **Opus 5.5**; n8n sigue con Sonnet 5.5, porque algunas integraciones tardan en admitir modelos nuevos y su cambio no se ha decidido ni evaluado. Una evaluación hecha con uno **no** vale para el otro.
 

@@ -1,0 +1,29 @@
+{
+ "fecha": "2026-12-30T19:40:37+00:00",
+ "modelo": "claude-opus-5-5",
+ "esfuerzo": "medium",
+ "huella": "38f369ddb584",
+ "corridas_por_caso": 2,
+ "corridas_totales": 2,
+ "todo_aprobado": true,
+ "limite_de_fallo_95": 0.7764,
+ "usd_por_caso": 0.0,
+ "datos": "simulados",
+ "casos": [
+  {
+   "caso": 13,
+   "tipo": "Límite",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 14.5
+  }
+ ],
+ "modo": "sesión de Claude Code, sin API",
+ "a_ciegas": false,
+ "tokens_y_costo": "no medidos",
+ "nota": "La sesión que respondió conocía los casos y sus condiciones. Demuestra el sistema completo con Opus 5.5 al mando; no mide al modelo de forma independiente."
+}
