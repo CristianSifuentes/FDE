@@ -55,3 +55,9 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Material de terceros de los cursos: queda en disco, no se publica (decisión del 30/12/2026)
+context-engineering/recursos/
+prompt-engineering/clase-*/
+prompt-engineering/actualizados/
+.DS_Store

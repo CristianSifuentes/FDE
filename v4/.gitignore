@@ -1,0 +1,6 @@
+.venv/
+.ipynb_checkpoints/
+fuentes/pg/
+fuentes/*.pdf
+fuentes/*.html
+fuentes/__pycache__/
