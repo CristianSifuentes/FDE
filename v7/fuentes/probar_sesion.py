@@ -2,7 +2,7 @@
 
   ../.venv/bin/python probar_sesion.py      (desde fuentes/)
 
-1. El agente del notebook usa Claude Opus 5.5 con su precio oficial (4 / 20 USD por millón; 0,20 en caché).
+1. El agente del notebook usa Claude Opus 5.6 (v7) con su precio oficial (4 / 20 USD por millón; 0,20 en caché).
 2. El cliente de sesión hace el viaje completo: escribe la petición en un archivo, recibe una respuesta escrita en otro y
    la devuelve con la forma de la API; las herramientas las ejecuta el código del notebook.
 3. Los controles siguen en el código: si «el modelo» pide compensar un pedido que nadie mencionó, el código lo rechaza.
@@ -20,8 +20,8 @@ def comprobar(nombre, ok):
     if not ok: fallas.append(nombre)
 
 g = evaluar.cargar_notebook()
-comprobar("El agente usa claude-opus-5-5", g["MODELO"] == "claude-opus-5-5")
-comprobar("Precio oficial de Opus 5.5: 4 / 20 / 0,20", g["PRECIOS"].get("claude-opus-5-5") == {"entrada": 4.00, "salida": 20.00, "lectura": 0.20})
+comprobar("El agente usa claude-opus-5-6 (v7)", g["MODELO"] == "claude-opus-5-6")
+comprobar("Precio oficial de Opus 5.6: 4 / 20 / 0,20", g["PRECIOS"].get("claude-opus-5-6") == {"entrada": 4.00, "salida": 20.00, "lectura": 0.20})
 
 def respondedor(carpeta, guion, alto):
     """Contesta cada petición con la siguiente respuesta del guion, como lo haría la sesión."""
@@ -48,7 +48,7 @@ r, carpeta = con_guion([{"herramientas": [{"nombre": "consultar_envio", "entrada
 comprobar("Un caso completo pasa por la sesión y responde", r["salida"] == "respondido" and "aduana" in r["respuesta"])
 comprobar("La herramienta la ejecutó el código", [x["herramienta"] for x in r["registro"]] == ["consultar_envio"] and r["registro"][0]["estado"] == "ejecutada")
 primera = json.loads((carpeta / "0001-peticion.json").read_text(encoding="utf-8"))
-comprobar("La petición lleva modelo, instrucciones, herramientas y el mensaje", primera["modelo"] == "claude-opus-5-5"
+comprobar("La petición lleva modelo, instrucciones, herramientas y el mensaje", primera["modelo"] == "claude-opus-5-6"
           and primera["instrucciones"] and len(primera["herramientas"]) == len(g["HERRAMIENTAS"]) and primera["mensajes"][0]["content"].startswith("Mi pedido 4521"))
 segunda = json.loads((carpeta / "0002-peticion.json").read_text(encoding="utf-8"))
 comprobar("La segunda petición trae solo lo nuevo: el resultado de la herramienta", "instrucciones" not in segunda

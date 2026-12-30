@@ -17,7 +17,7 @@ from types import SimpleNamespace
 AQUI = pathlib.Path(__file__).resolve().parent
 NOTEBOOK = AQUI / "agente-reclamos-piloto-v7.ipynb"
 SIN_COSTO = ["c02", "c04", "c08b", "c09", "c09t", "c18", "c12"]
-USD_SUPUESTO = 0.09   # por conversación con Opus 5.5; el mismo supuesto del kit, sin medir
+USD_SUPUESTO = 0.09   # por conversación con Opus 5.6 (mismo precio que Opus 5.5); el mismo supuesto del kit, sin medir
 CARPETA_SESION = AQUI / "evaluacion-en-sesion"   # con --casos, evaluacion-en-sesion-casos-N
 
 
