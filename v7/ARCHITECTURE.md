@@ -1,8 +1,8 @@
 # Agente de reclamos · arquitectura del piloto
 
-Versión 6 · diciembre de 2026 · datos ficticios
+Versión 7 · diciembre de 2026 · datos ficticios
 
-Acompaña al plan estratégico v6: estaciones 6 Arquitectura y 9 Integrar y desplegar, anexos I y Q. Frente a la v5 cambia el modelo del agente del notebook, de Sonnet 5.6 a Opus 5.5 (ver [la intención](intencion-modelo-opus-5-5.md)); el diseño no cambia.
+Acompaña al plan estratégico v7: estaciones 6 Arquitectura y 9 Integrar y desplegar, anexos I y Q. Frente a la v6 cambia el modelo del agente del notebook, de Opus 5.5 a Opus 5.6 (ver [la intención](intencion-modelo-opus-5-6.md)); el diseño y las cifras no cambian.
 
 ## Propósito
 
@@ -83,8 +83,9 @@ El tercero todavía no se cumple: la política está copiada en el notebook y en
 | Escalar si falla el proveedor | Reintentar u otro proveedor | Simple y visible | Los escalados por caída superen lo que el equipo puede atender |
 | Haiku 5.5 clasifica; Sonnet investiga | Un solo modelo | Cada tarea paga lo que necesita | Cambie el modelo o su precio: se repite la evaluación |
 | **v6 · El agente del notebook usa Claude Opus 5.5** (decisor, 30/12/2026) | Seguir con Sonnet 5.6 (la mitad de precio por token) | Se evalúa desde la sesión de Claude Code, que corre con Opus 5.5, sin depender aún de una cuenta de API. Cuesta el doble en modelo: el costo por caso pasa de 1,15 a 1,19 USD | Se ejecute la evaluación por API: se comparan Opus 5.5 y Sonnet 5.6 con los mismos 13 casos |
+| **v7 · El agente del notebook usa Claude Opus 5.6** (decisor, 30/12/2026) | Seguir con Opus 5.5 | Mismo precio que Opus 5.5 (4 y 20 USD por millón) y versión más reciente de la familia. La evaluación de la v6 fue con Opus 5.5 y **no vale** para Opus 5.6: queda pendiente | Se evalúe con Opus 5.6, en una sesión con ese modelo o por API: si no aprueba los 13 casos, se vuelve a Opus 5.5 |
 
-Desde la v6 el notebook usa **Opus 5.5**; n8n sigue con Sonnet 5.5, porque algunas integraciones tardan en admitir modelos nuevos y su cambio no se ha decidido ni evaluado. Una evaluación hecha con uno **no** vale para el otro.
+Desde la v7 el notebook usa **Opus 5.6** (en la v6, Opus 5.5); n8n sigue con Sonnet 5.5, porque algunas integraciones tardan en admitir modelos nuevos y su cambio no se ha decidido ni evaluado. Una evaluación hecha con uno **no** vale para el otro.
 
 ## Riesgos conocidos
 
