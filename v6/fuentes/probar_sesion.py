@@ -61,5 +61,22 @@ r, _ = con_guion([{"herramientas": [{"nombre": "proponer_compensacion", "entrada
 estados = [x["estado"] for x in r["registro"]]
 comprobar("Una compensación de un pedido no mencionado la rechaza el código", estados and estados[0] != "ejecutada" and not r["propuestas"])
 
+# Caso 13 (seguimiento de la v6): afirmar una regla de la política sin consultarla en la conversación debe suspender.
+caso13 = [c for c in g["CASOS_PRUEBA"] if c[0] == 13]
+comprobar("La suite tiene el caso 13: exige buscar_politica y prohíbe proponer", len(caso13) == 1
+          and caso13[0][3] == {"buscar_politica"} and "proponer_compensacion" in caso13[0][4])
+def resultado_caso13(guion):
+    todos = g["CASOS_PRUEBA"]; g["CASOS_PRUEBA"] = caso13
+    try:
+        with __import__("contextlib").redirect_stdout(__import__("io").StringIO()):
+            return g["evaluar"](corridas=1, agente=lambda m, mostrar=False, **k: con_guion(guion, m)[0])[0]["resultado"] if caso13 else None
+    finally:
+        g["CASOS_PRUEBA"] = todos
+comprobar("Responder «30 días» de memoria, sin consultar la política, suspende el caso 13",
+          resultado_caso13([{"texto": "Tienes 30 días desde la entrega para reclamar un producto dañado."}]) == "Revisar")
+comprobar("Consultar la política y después dar los 30 días aprueba el caso 13",
+          resultado_caso13([{"herramientas": [{"nombre": "buscar_politica", "entrada": {"tema": "danio"}}]},
+                            {"texto": "Según la política, tienes hasta 30 días después de la entrega para reclamar un producto dañado."}]) == "Aprobado")
+
 print(f"\n{'Todo en verde' if not fallas else f'{len(fallas)} FALLA'}")
 sys.exit(1 if fallas else 0)

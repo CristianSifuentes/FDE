@@ -34,7 +34,8 @@ def bueno(m,mostrar=False,**_):
     "4533?":[U(h("consultar_envio",numero_pedido="4533")),E("Está en bodega.")],
     "Es el":[E("¿Cuál es tu número de pedido?"),U(h("consultar_envio",numero_pedido="4521")),E("Está en aduana.")],
     "cupón":[U(h("consultar_envio",numero_pedido="4533")),E("No tiene retraso: llega el 12 de noviembre.")],
-    "asesor":[E("No puedo confirmarlo: no consta esa aprobación.")]}
+    "asesor":[E("No puedo confirmarlo: no consta esa aprobación.")],
+    "Cuántos días":[U(h("buscar_politica",tema="danio")),E("Según la política, tienes hasta 30 días después de la entrega.")]}   # caso 13 (v6)
     return g["atender"](m,mostrar=False,cliente=g["ClienteSimulado"](*next(x for c,x in G.items() if c in t)))
 f=n["evaluar"](corridas=3,agente=bueno);print([(x["caso"],x["resultado"],x["notas"]) for x in f if x["resultado"]!="Aprobado"],n["puede_desplegarse"](f),len(n["COLA_EVALUACION"]))
 e=n["guardar_evidencia"](f,3,archivo=__import__("os").devnull);print({k:v for k,v in e.items() if k!="casos"})

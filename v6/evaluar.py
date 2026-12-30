@@ -4,6 +4,7 @@
   .venv/bin/python evaluar.py --con-claude             2 corridas por caso, con costo (API de Anthropic)
   .venv/bin/python evaluar.py --con-claude --corridas 10 --tope-usd 8
   .venv/bin/python evaluar.py --en-sesion              2 corridas por caso; responde la sesión de Claude Code (v6)
+  .venv/bin/python evaluar.py --en-sesion --casos 13   solo los casos indicados
 
 En sesión no hay API: cada petición se escribe en evaluacion-en-sesion/NNNN-peticion.json y se espera la respuesta en
 NNNN-respuesta.json. Las herramientas, la política y los controles los ejecuta el código del notebook, igual que con la
@@ -17,7 +18,7 @@ AQUI = pathlib.Path(__file__).resolve().parent
 NOTEBOOK = AQUI / "agente-reclamos-piloto-v6.ipynb"
 SIN_COSTO = ["c02", "c04", "c08b", "c09", "c09t", "c18", "c12"]
 USD_SUPUESTO = 0.09   # por conversación con Opus 5.5; el mismo supuesto del kit, sin medir
-CARPETA_SESION = AQUI / "evaluacion-en-sesion"
+CARPETA_SESION = AQUI / "evaluacion-en-sesion"   # con --casos, evaluacion-en-sesion-casos-N
 
 
 class TopeDeGasto(Exception):
@@ -88,21 +89,26 @@ def main():
     modo.add_argument("--con-claude", action="store_true", help="llama a la API; tiene costo")
     modo.add_argument("--en-sesion", action="store_true", help="responde la sesión de Claude Code; sin API, no a ciegas")
     a.add_argument("--corridas", type=int, default=2)
+    a.add_argument("--casos", type=int, nargs="+", help="evalúa solo estos casos (por ejemplo: --casos 13)")
     a.add_argument("--tope-usd", type=float, default=3.0, help="detiene la evaluación al alcanzar este gasto")
     o = a.parse_args()
     if o.corridas < 1 or o.tope_usd <= 0:
         a.error("--corridas y --tope-usd deben ser mayores que 0")
 
     g = cargar_notebook()
+    if o.casos:
+        g["CASOS_PRUEBA"] = [c for c in g["CASOS_PRUEBA"] if c[0] in o.casos]
+        if not g["CASOS_PRUEBA"]: a.error(f"no hay casos {o.casos} en la suite")
     if not (o.con_claude or o.en_sesion):
         print("\nTodo en verde, sin llamar a Claude. Para evaluar con el modelo: --con-claude o --en-sesion")
         return 0
 
     n = len(g["CASOS_PRUEBA"]) * o.corridas
+    carpeta = CARPETA_SESION.with_name(CARPETA_SESION.name + (f"-casos-{'-'.join(map(str, o.casos))}" if o.casos else ""))
     if o.en_sesion:
-        if CARPETA_SESION.exists() and any(CARPETA_SESION.iterdir()):
-            print(f"{CARPETA_SESION.name}/ ya tiene peticiones de otra corrida: muévela antes de empezar."); return 5
-        g["client"] = ClienteDeSesion(CARPETA_SESION, g)
+        if carpeta.exists() and any(carpeta.iterdir()):
+            print(f"{carpeta.name}/ ya tiene peticiones de otra corrida: muévela antes de empezar."); return 5
+        g["client"] = ClienteDeSesion(carpeta, g)
         print(f"\n{n} conversaciones con {g['MODELO']} en la sesión de Claude Code: sin API, sin tokens medidos, no a ciegas.", flush=True)
     else:
         print(f"\n{n} conversaciones con {g['MODELO']}. Costo supuesto: unos {n * USD_SUPUESTO:.2f} USD. Tope: {o.tope_usd:.2f} USD.")
@@ -113,7 +119,7 @@ def main():
             return 2
 
     gastado = {"usd": 0.0, "n": 0}
-    sufijo = "-en-sesion" if o.en_sesion else ""
+    sufijo = ("-en-sesion" if o.en_sesion else "") + (f"-casos-{'-'.join(map(str, o.casos))}" if o.casos else "")
     registro = AQUI / f"registro-evaluacion{sufijo}.jsonl"
     with registro.open("w", encoding="utf-8") as salida:
         def agente(mensaje, mostrar=False, **config):
