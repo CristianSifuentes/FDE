@@ -51,26 +51,25 @@ Palantir made the role famous. Today AI companies look for it everywhere, becaus
 
 ## Profile
 
-📄 [Cristian Sifuentes · Forward Deployed Engineer (CV, PDF)](v6/Cristian_Sifuentes_CV-v6.pdf)
+📄 [Cristian Sifuentes · Forward Deployed Engineer (CV, PDF)](v7/Cristian_Sifuentes_CV-v7.pdf)
 
 ---
 
-## Materials · v6 (current)
+## Materials · v7 (current)
 
-The same ten-station route as v5, plus one change: the pilot agent now runs on **Claude Opus 5.5**, and it was evaluated from a Claude Code session, without the API: 12 of 12 cases passed in 2 of 2 runs with 0 invariants broken. That evaluation is **not blind** (the session knew the cases) and measures no tokens, so the API evaluation is still pending. Cost figures were recalculated for the new model price. What changed is on page 21 of the plan and in [the v6 intention](v6/intencion-modelo-opus-5-5.md).
+The same ten-station route as v6, with the pilot agent on **Claude Opus 5.6** (same price as Opus 5.5, so every cost figure stays the same). The Opus 5.6 evaluation is **pending**: v6 was evaluated in a Claude Code session with Opus 5.5 (13 of 13 cases, not blind), and an evaluation made with one model does not count for another. What changed is on page 21 of the plan and in [the v7 intention](v7/intencion-modelo-opus-5-6.md).
 
 | File | What it is |
 |---|---|
-| 📄 [Executive summary (PDF)](v6/Resumen-ejecutivo-FDE-v6.pdf) | Two pages for a first conversation |
-| 🗺️ [Plan estratégico FDE v6 (PDF)](v6/Plan-estrategico-FDE-v6.pdf) | 52 pages: ten stations, kit map and annexes A–Q, fully clickable |
-| 🧰 [Kit FDE v6 (Excel)](v6/Kit-FDE-v6.xlsx) | 20 sheets; each annex of the plan carries the letter of its sheet |
-| 🤖 [Complaints agent · pilot (notebook)](v6/agente-reclamos-piloto-v6.ipynb) | Python with the Anthropic SDK and Claude Opus 5.5: the model proposes, code checks, a person signs. 40 checks run without a key |
-| 🧪 [In-session evaluation evidence](v6/evidencia-piloto-en-sesion.json) | 24 conversations with every request and answer kept; marked not blind |
-| 🔀 [After-sales with complaints agent (n8n workflow)](v6/posventa-agente-reclamos-v6.n8n.json) | The same agent as an n8n flow: router, Claude agent, memory and tools |
+| 📄 [Executive summary (PDF)](v7/Resumen-ejecutivo-FDE-v7.pdf) | Two pages for a first conversation |
+| 🗺️ [Plan estratégico FDE v7 (PDF)](v7/Plan-estrategico-FDE-v7.pdf) | 53 pages: ten stations, kit map and annexes A–Q, fully clickable |
+| 🧰 [Kit FDE v7 (Excel)](v7/Kit-FDE-v7.xlsx) | 20 sheets; each annex of the plan carries the letter of its sheet |
+| 🤖 [Complaints agent · pilot (notebook)](v7/agente-reclamos-piloto-v7.ipynb) | Python with the Anthropic SDK and Claude Opus 5.6: the model proposes, code checks, a person signs. 13 cases; 40 checks run without a key |
+| 🔀 [After-sales with complaints agent (n8n workflow)](v7/posventa-agente-reclamos-v7.n8n.json) | The same agent as an n8n flow: router, Claude agent, memory and tools |
 | 🧩 [Complaints agent · layered C# (.NET 10)](arquitectura/ejemplo) | The same agent with Clean Architecture: Claude behind a port, 25 model-free tests, architecture rules that fail when the design is broken |
-| 🧱 [ARCHITECTURE.md](v6/ARCHITECTURE.md) | Modules, quality scenarios, decisions with review conditions, and known risks of the pilot |
+| 🧱 [ARCHITECTURE.md](v7/ARCHITECTURE.md) | Modules, quality scenarios, decisions with review conditions, and known risks of the pilot |
 
-How to run and regenerate everything: [v6/README.md](v6/README.md). The pilot uses fictitious data.
+How to run and regenerate everything: [v7/README.md](v7/README.md). The pilot uses fictitious data.
 
 ## Study guides
 
@@ -81,6 +80,8 @@ How to run and regenerate everything: [v6/README.md](v6/README.md). The pilot us
 | 🏛️ [Software architecture](arquitectura/guia-arquitectura-claude.md) | 13 chapters on building Claude systems someone else can understand, change and operate, with a runnable C# example ([PDF](arquitectura/guia-arquitectura-claude.pdf)) |
 
 ## Previous versions
+
+**v6** (Claude Opus 5.5, evaluated in session): [plan (PDF)](v6/Plan-estrategico-FDE-v6.pdf) · [in-session evidence](v6/evidencia-piloto-en-sesion.json) · [README](v6/README.md). Kept unchanged.
 
 **v5:** [plan (PDF)](v5/Plan-estrategico-FDE-v5.pdf) · [kit](v5/Kit-FDE-v5.xlsx) · [README](v5/README.md). Kept unchanged.
 
