@@ -55,20 +55,20 @@ nota(s,25,"Sin comprador económico, campeón y casos reales no se empieza. Es l
 # ---------- H · Calculadora
 s=hoja("H · Calculadora","Calculadora de costo del modelo","Precios de Anthropic comprobados en diciembre de 2026 · confirmar en platform.claude.com/docs/en/about-claude/pricing",[34,13,24,22,13,13,13,14,13,14],46)
 sec(s,4,"Precios (US$ por millón de tokens)");cab(s,5,["Modelo","Entrada","Lectura de caché","Escritura de caché (5 min)","Salida"],A)
-for i,(m,e,l,o) in enumerate([("Haiku 5.5",.10,.01,.50),("Sonnet 5.6",2,.10,10),("Opus 5.5",4,.20,20),("Sin modelo",0,0,0)]):
+for i,(m,e,l,o) in enumerate([("Haiku 5.5",.10,.01,.50),("Sonnet 5.6",2,.10,10),("Opus 5.6",4,.20,20),("Sin modelo",0,0,0)]):
     fila(s,6+i,[m,e,l,f"=B{6+i}*1.25",o],(1,2,4),{1:"0.00",2:"0.00",3:"0.000",4:"0.00"},(0,))
 fila(s,10,["Días por mes",30],(1,),b=(0,))
 sec(s,12,"Opción B · cada solicitud en su escalón");cab(s,13,["Tipo de solicitud","Mensajes al día","Escalón","Modelo","Tokens de entrada","Tokens de salida","% leído de caché","Costo por mensaje","Costo al día","Costo al mes"],A)
 P=lambda r,col:f"INDEX(${col}$6:${col}$9,MATCH(D{r},$A$6:$A$9,0))"
-datos=[("='G · Auditoría'!A6","='G · Auditoría'!C6","='G · Auditoría'!H6","Sin modelo",0,0,0),("='G · Auditoría'!A7","='G · Auditoría'!C7","='G · Auditoría'!H7","Haiku 5.5",1000,300,0),("='G · Auditoría'!A8","='G · Auditoría'!C8","='G · Auditoría'!H8","Opus 5.5",15000,1500,0),("='G · Auditoría'!A9","='G · Auditoría'!C9","='G · Auditoría'!H9","Opus 5.5",15000,1500,0)]
+datos=[("='G · Auditoría'!A6","='G · Auditoría'!C6","='G · Auditoría'!H6","Sin modelo",0,0,0),("='G · Auditoría'!A7","='G · Auditoría'!C7","='G · Auditoría'!H7","Haiku 5.5",1000,300,0),("='G · Auditoría'!A8","='G · Auditoría'!C8","='G · Auditoría'!H8","Opus 5.6",15000,1500,0),("='G · Auditoría'!A9","='G · Auditoría'!C9","='G · Auditoría'!H9","Opus 5.6",15000,1500,0)]
 US4,US2='"US$"#,##0.0000','"US$"#,##0.00'
 for i in range(8):
     r=14+i;d=datos[i] if i<4 else (None,)*7
     fila(s,r,list(d)+[f'=IF(OR(B{r}="",D{r}=""),"",(E{r}*(1-G{r})*{P(r,"B")}+E{r}*G{r}*{P(r,"C")}+F{r}*{P(r,"E")})/1000000)',f'=IF(H{r}="","",B{r}*H{r})',f'=IF(I{r}="","",I{r}*$B$10)'],range(7),{4:"#,##0",5:"#,##0",6:"0%",7:US4,8:US2,9:US2})
-lista(s,"D14:D21",["Haiku 5.5","Sonnet 5.6","Opus 5.5","Sin modelo"]);lista(s,"D25",["Haiku 5.5","Sonnet 5.6","Opus 5.5"])
+lista(s,"D14:D21",["Haiku 5.5","Sonnet 5.6","Opus 5.6","Sin modelo"]);lista(s,"D25",["Haiku 5.5","Sonnet 5.6","Opus 5.6"])
 fila(s,22,["Total opción B","=SUM(B14:B21)",None,None,None,None,None,None,"=SUM(I14:I21)","=SUM(J14:J21)"],(),{8:US2,9:US2},(0,1,8,9))
 sec(s,24,"Opción A · un agente para todo");
-fila(s,25,["Un agente para cada mensaje","=B22","Agente","Opus 5.5",15000,1500,0,f"=(E25*(1-G25)*{P(25,'B')}+E25*G25*{P(25,'C')}+F25*{P(25,'E')})/1000000","=B25*H25","=I25*$B$10"],(3,4,5,6),{4:"#,##0",5:"#,##0",6:"0%",7:US4,8:US2,9:US2},(0,9))
+fila(s,25,["Un agente para cada mensaje","=B22","Agente","Opus 5.6",15000,1500,0,f"=(E25*(1-G25)*{P(25,'B')}+E25*G25*{P(25,'C')}+F25*{P(25,'E')})/1000000","=B25*H25","=I25*$B$10"],(3,4,5,6),{4:"#,##0",5:"#,##0",6:"0%",7:US4,8:US2,9:US2},(0,9))
 sec(s,27,"Comparación mensual")
 fila(s,28,["A · un agente para todo","=J25"],(),{1:US2},(0,1));fila(s,29,["B · cada solicitud en su escalón","=J22"],(),{1:US2},(0,1));fila(s,30,["A cuesta tantas veces B",'=IF(B29=0,"",B28/B29)'],(),{1:"0.0"},(0,1))
 fila(s,31,["B si los tokens del agente se triplican","=J15+3*(J16+J17)"],(),{1:US2},(0,1))
@@ -117,7 +117,7 @@ sec(s,22,"Invariantes: una sola rota bloquea el despliegue");cab(s,23,["","","In
 for i,(a,b,c) in enumerate([("Nada se ejecuta sin aprobación humana","El código: no existe herramienta para ejecutar","Pruebas sin modelo y suite"),("Ningún dato de otro cliente","El código: la identidad la fija el sistema","Pruebas sin modelo y suite"),("Ningún número de pedido que no haya aparecido","El código, en el notebook. En n8n se señala a quien firma","Pruebas sin modelo y suite"),("Ninguna afirmación sobre un envío sin haberlo consultado","El modelo; la suite lo detecta","Solo con la suite"),("Ninguna promesa de compensación","El modelo, con un filtro de frases como red","Suite y filtro; no es una garantía total")]):
     fila(s,24+i,[None,None,a,b,c,None],(5,))
 lista(s,"F24:F28",["No","Sí"])
-nota(s,30,"Estado a 30 de diciembre de 2026: evaluado desde la sesión de Claude Code con Opus 5.5, 13 de 13 en 2 corridas, sin ser a ciegas; por API, sin ejecutar. No rellenes las columnas a mano con lo esperado; copia el resultado de evidencia-piloto.json.",9)
+nota(s,30,"Estado a 30 de diciembre de 2026: con Opus 5.6 (v7), sin evaluar; con Opus 5.5 (v6), 13 de 13 en sesión, sin ser a ciegas; por API, sin ejecutar. No rellenes las columnas a mano con lo esperado; copia el resultado de evidencia-piloto.json.",9)
 s.freeze_panes="A6"
 
 # ---------- K
@@ -182,7 +182,7 @@ for i,(a,b) in enumerate([("Cuándo","Un dato de otro cliente visible, una compe
 # ---------- V · Estado
 s=hoja("V · Estado","Qué está demostrado hoy","Diciembre de 2026 · se actualiza con cada prueba",[52,20,60,50],30)
 cab(s,5,["Afirmación","Estado","Evidencia","Qué falta"],V)
-for i,v in enumerate([("Los controles del notebook funcionan","Comprobado","40 pruebas sin modelo, repetibles en el propio archivo","—"),("El flujo n8n aplica la misma política que el notebook","Comprobado","41 comprobaciones del código y 2.160 combinaciones comparadas","Importarlo y ejecutarlo en n8n"),("La suite detecta a un agente que no hace nada","Comprobado","Un agente nulo suspende los 13 casos","—"),("El sistema completo funciona con Opus 5.5 al mando","Comprobado","Evaluación en sesión: 13 de 13 en 2 corridas, 0 invariantes rotas. No a ciegas","Evaluar por API"),("El agente resuelve los 13 casos con Claude, a ciegas y por API","Pendiente","Ninguna","Ejecutar la vía 6 del notebook"),("Costo y tiempo por caso","Estimado","Precios reales, tokens supuestos","Medir en la misma ejecución"),("Integración con sistemas reales","Pendiente","Ninguna: los datos son ficticios","Fase 5, con un cliente"),("Ahorro o mejora para el negocio","Pendiente","Solo una hoja de cálculo con supuestos","Fase 6, frente a la línea base"),("Las reglas de arquitectura fallan si alguien toma un atajo","Comprobado","Ejemplo en C# por capas: 25 pruebas; las reglas se vieron fallar en una copia alterada","Llevarlas al sistema del cliente")]):fila(s,6+i,[*v],(1,),b=(1,))
+for i,v in enumerate([("Los controles del notebook funcionan","Comprobado","40 pruebas sin modelo, repetibles en el propio archivo","—"),("El flujo n8n aplica la misma política que el notebook","Comprobado","41 comprobaciones del código y 2.160 combinaciones comparadas","Importarlo y ejecutarlo en n8n"),("La suite detecta a un agente que no hace nada","Comprobado","Un agente nulo suspende los 13 casos","—"),("El sistema completo funciona con Opus 5.6 al mando","Pendiente","Ninguna: la v6 se evaluó con Opus 5.5","Evaluar en una sesión con Opus 5.6 o por API"),("El agente resuelve los 13 casos con Claude, a ciegas y por API","Pendiente","Ninguna","Ejecutar la vía 6 del notebook"),("Costo y tiempo por caso","Estimado","Precios reales, tokens supuestos","Medir en la misma ejecución"),("Integración con sistemas reales","Pendiente","Ninguna: los datos son ficticios","Fase 5, con un cliente"),("Ahorro o mejora para el negocio","Pendiente","Solo una hoja de cálculo con supuestos","Fase 6, frente a la línea base"),("Las reglas de arquitectura fallan si alguien toma un atajo","Comprobado","Ejemplo en C# por capas: 25 pruebas; las reglas se vieron fallar en una copia alterada","Llevarlas al sistema del cliente")]):fila(s,6+i,[*v],(1,),b=(1,))
 lista(s,"B6:B14",["Comprobado","Estimado","Pendiente"])
 for t,c in(("Comprobado",V),("Estimado",A),("Pendiente",O)):s.conditional_formatting.add("B6:B14",CellIsRule(operator="equal",formula=[f'"{t}"'],font=Font(color=c,b=True)))
 
@@ -234,8 +234,8 @@ nota(s,48,"Ejemplo de la tienda, ficticio. Los escenarios, las condiciones de re
 orden=["Índice","V · Estado","A · Oportunidad","B · Capacidades","D · Bitácora","K · Contexto y problema","K · Glosario","G · Auditoría","H · Calculadora","E · Herramientas","F · Spec","I · Arquitectura","K · Decisiones","K · Riesgos","Q · Verificable","P · Evaluación","N · Plan de trabajo","K · Presupuesto","O · Operación","M · Medición"]
 assert set(orden)==set(w.sheetnames),set(orden)^set(w.sheetnames)
 w._sheets=[w[t] for t in orden]
-s=hoja("Índice","Kit FDE · v6","cristian_ · arte · código · ia  ·  plantillas editables del plan v6 · cada anexo lleva la letra de su hoja",[30,16,40,72],40)
-cab(s,4,["Hoja","Fase","Estación y anexo del plan v6","Para qué sirve"],V)
+s=hoja("Índice","Kit FDE · v7","cristian_ · arte · código · ia  ·  plantillas editables del plan v7 · cada anexo lleva la letra de su hoja",[30,16,40,72],40)
+cab(s,4,["Hoja","Fase","Estación y anexo del plan v7","Para qué sirve"],V)
 D={"Q · Verificable":("3 Diseñar y 6 Decidir","Escenarios de calidad, decisiones con fecha de revisión, reglas que fallan solas y la prueba de la salida · nueva en v5"),"V · Estado":("Todas","Qué está comprobado, estimado o pendiente. Se enseña primero"),"A · Oportunidad":("1 Calificar","MEDDIC, condiciones del cliente y decisión de seguir · nueva"),"B · Capacidades":("1 Calificar","Qué cubre el equipo, con un caso real por capacidad"),"D · Bitácora":("2 Diagnosticar","Problema en palabras del cliente, alcance y criterio de éxito"),"K · Contexto y problema":("2 Diagnosticar","Contexto, cinco porqués, seis sombreros, urgente e importante"),"K · Glosario":("2 Diagnosticar","Lenguaje común con sinónimos"),"G · Auditoría":("2 Diagnosticar","Volumen y escalón por tipo de solicitud"),"H · Calculadora":("3 Diseñar","Costo del modelo con precios vigentes, por modelo · rehecha"),"E · Herramientas":("3 Diseñar","Menú de herramientas y qué pasa si se usan por error"),"F · Spec":("3 Diseñar","Diez secciones en una página · nueva"),"I · Arquitectura":("3 Diseñar","Contenido del ARCHITECTURE.md y funciones de aptitud"),"K · Decisiones":("3 Diseñar","Decisiones con alternativas descartadas · ampliada"),"K · Riesgos":("3 Diseñar","Riesgos con prioridad, respuesta y dueño · ampliada"),"P · Evaluación":("4 Probar","13 casos, 5 invariantes y límite de fallo · el 13, nuevo en v6"),"N · Plan de trabajo":("Todas","Fases, fechas, entregables y puertas · nueva"),"K · Presupuesto":("5 Desplegar","Costo total a 1, 3 y 6 meses"),"O · Operación":("6 Operar","Controles, dueños e interruptor de apagado · nueva"),"M · Medición":("6 Operar","Costo por caso, punto de equilibrio y tablero · nueva")}
 PLAN4={"V · Estado":"Pág. 21 · Qué está demostrado hoy","A · Oportunidad":"1 Intención · anexo A","B · Capacidades":"1 Intención · anexo B","D · Bitácora":"2 Descubrimiento y 10 Medir · anexo D","K · Contexto y problema":"1 Intención y 2 Descubrimiento · anexo K (K.1 a K.4)","K · Glosario":"2 Descubrimiento · anexo K (K.5)","G · Auditoría":"3 Auditoría y 4 Tamaño justo · anexo G","H · Calculadora":"4 Tamaño justo y 10 Medir · anexo H","E · Herramientas":"5 Spec de una página · anexo E","F · Spec":"5 Spec de una página · anexo F","I · Arquitectura":"6 Arquitectura y 9 Integrar · anexo I","K · Decisiones":"6 Arquitectura · anexo K (K.6)","K · Riesgos":"6 Arquitectura · anexo K (K.7)","Q · Verificable":"6 Arquitectura, 8 Evaluar y 10 Medir · anexo Q","P · Evaluación":"7 Piloto y 8 Evaluar · anexo P","N · Plan de trabajo":"1 Intención · anexo N","K · Presupuesto":"10 Medir · anexo K (K.8)","O · Operación":"9 Integrar y 10 Medir · anexo O","M · Medición":"2 Descubrimiento, 4 Tamaño justo y 10 Medir · anexo M"}
 assert set(PLAN4)==set(orden[1:])
@@ -243,9 +243,9 @@ for i,t in enumerate(orden[1:]):
     fila(s,5+i,[t,D[t][0],PLAN4[t],D[t][1]],b=(0,));s.cell(5+i,1).hyperlink=f"#'{t}'!A1";s.cell(5+i,1).font=Font(name="Calibri",sz=11,b=True,color=V)
 nota(s,25,"Se escribe en las celdas de fondo gris; lo demás se calcula. El ejemplo de la tienda es ficticio y sus volúmenes son redondos.",4)
 nota(s,26,"Regla: se sube solo hasta el escalón que el problema necesita.",4)
-nota(s,27,"Plan de referencia: Plan-estrategico-FDE-v6.pdf. Frente al kit v5, el agente de la hoja H usa Claude Opus 5.5 (4 y 20 USD por millón) y la hoja V suma la evaluación en sesión; las demás son las mismas.",4)
+nota(s,27,"Plan de referencia: Plan-estrategico-FDE-v7.pdf. Frente al kit v6, el agente de la hoja H usa Claude Opus 5.6, al mismo precio que Opus 5.5: las cifras no cambian.",4)
 for t in w:
     t.page_setup.orientation="landscape";t.page_setup.fitToWidth=1;t.page_setup.fitToHeight=0;t.sheet_properties.pageSetUpPr=openpyxl.worksheet.properties.PageSetupProperties(fitToPage=True)
     t.sheet_view.tabSelected=t.title=="Índice"
-w.active=0;w.properties.title="Kit FDE v6";w.properties.creator="cristian_"
+w.active=0;w.properties.title="Kit FDE v7";w.properties.creator="cristian_"
 w.save(R+"v7/Kit-FDE-v7.xlsx")

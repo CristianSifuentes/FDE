@@ -1,4 +1,4 @@
-# Plan estratégico FDE v6: el plan v5 con el agente en Claude Opus 5.5 y su evaluación en sesión. Antes (v5): el plan v4 sin cambios en su recorrido, más el anexo Q (arquitectura verificable).
+# Plan estratégico FDE v7: el plan v6 con el agente en Claude Opus 5.6. Antes (v6): el plan v5 con el agente en Claude Opus 5.5 y su evaluación en sesión. Antes (v5): el plan v4 sin cambios en su recorrido, más el anexo Q (arquitectura verificable).
 # Todo lo que cambió frente a la v2 está listado en la sección «Qué cambió desde la v2» (CAMBIOS).
 import os, re, shutil
 from base import *
@@ -45,7 +45,7 @@ INDICE = '<div class="indice">' + "".join(f'<a href="#{h}" {C(c)}><b>{a}</b> {t}
 
 PORTADA = f"""<div class="port">
 <div class="autor"><img src="avatar.jpg" alt=""><div><b>cristian_</b> · arte · código · ia<br>Autor del plan</div></div>
-<div class="ver">Plan estratégico · v6</div>
+<div class="ver">Plan estratégico · v7</div>
 <h1><a href="#e1">De la intención a<br>la tarea cerrada</a></h1>
 <p class="lead">Un recorrido de diez estaciones para resolver un problema real dentro de una organización: primero se entiende a las personas, luego se elige la solución de tamaño justo y solo al final se construye, se blinda y se mide. Cada decisión de arquitectura queda escrita, justificada y con una forma de verificarse.</p>
 <div class="leyenda">{"".join(f'<a href="#{PRIMERA[n]}" {C(c)}><i></i>{n}<small>{CUENTA[n]}</small></a>' for n, c in LINEA.items())}</div>
@@ -54,7 +54,7 @@ PORTADA = f"""<div class="port">
 <h2 class="big" style="margin-top:34px">Cada estación termina con un entregable y una puerta</h2>
 <p class="lead">No se pasa a la siguiente estación hasta cruzar la puerta, porque cada entregable es la materia prima del siguiente: la ficha de oportunidad orienta el descubrimiento, la bitácora alimenta la auditoría, la auditoría define el tamaño de la solución, la spec se convierte en arquitectura y la arquitectura en un piloto que se evalúa, se integra y se mide contra el criterio que el cliente fijó al principio. Las dos mitades pesan lo mismo: la de personas define qué se construye y quién lo aprueba; la de sistema define cómo funciona, con qué controles y a qué costo, dentro de la infraestructura real del cliente.</p>
 {INDICE}
-<a class="v4" href="#cambios"><b>Versión 6 · diciembre de 2026</b> El recorrido de la v5, con el agente en Claude Opus 5.5 y evaluado desde la sesión. Qué cambió y qué está demostrado: pág. {PG.get("cambios","—")}</a>
+<a class="v4" href="#cambios"><b>Versión 7 · diciembre de 2026</b> El recorrido de la v6, con el agente en Claude Opus 5.6. Qué cambió y qué está demostrado: pág. {PG.get("cambios","—")}</a>
 </div>"""
 
 # ───────────────────────── estaciones
@@ -150,7 +150,7 @@ D["e7"] = dict(
        "¿Cada entrega está lista para producción o solo lo parece? Con IA la ilusión de productividad es más fácil: una versión que resuelve el 80 % de los casos todavía no es un piloto."],
  ent="Prototipo funcional (notebook, en Colab o en local, o flujo en n8n) construido desde la misma spec y la misma arquitectura, más una presentación de avance con casos reales resueltos, costos observados y siguientes pasos.",
  puerta="El decisor vio sus propios casos resueltos de punta a punta y aprobó pasar a integración. Diseñamos una vez y construimos en cualquier plataforma: si la spec cambia, el piloto se regenera, no se parcha.",
- kit=[(None, "Notebook del agente", NB, "Al construir el piloto, en Colab o en local. La clave va en los secretos de Colab, en ANTHROPIC_API_KEY o en la sesión de ant auth login; nunca en el código.", "Implementa la arquitectura con el SDK de Anthropic y Claude Opus 5.5, esfuerzo medium: un bucle con tope de seis vueltas y 0,50 USD por conversación, y una función que concentra los controles (llamadas repetidas, ids vistos, identidad, política y una sola propuesta viva por pedido). Las cuatro primeras vías corren sin clave ni costo."),
+ kit=[(None, "Notebook del agente", NB, "Al construir el piloto, en Colab o en local. La clave va en los secretos de Colab, en ANTHROPIC_API_KEY o en la sesión de ant auth login; nunca en el código.", "Implementa la arquitectura con el SDK de Anthropic y Claude Opus 5.6, esfuerzo medium: un bucle con tope de seis vueltas y 0,50 USD por conversación, y una función que concentra los controles (llamadas repetidas, ids vistos, identidad, política y una sola propuesta viva por pedido). Las cuatro primeras vías corren sin clave ni costo."),
       ("J", "Prompt arquitectura → n8n", "Anexo J · J.3", "Cuando el equipo que operará el sistema prefiere un flujo visual.", "Le pide a Claude actuar como experto en n8n y entregar un diagrama, una tabla de nodos y una guía paso a paso, con los controles dentro del código de cada herramienta. Así la misma arquitectura llega a otra plataforma sin rediseñarse."),
       (None, "Flujo n8n", N8N, "Se importa en el lienzo de n8n y se audita de izquierda a derecha.", "Muestra el sistema completo y no solo el agente: disparador de chat, enrutador con Haiku 5.5, automatización de rastreo, derivación al área y agente con Sonnet 5.5, memoria y herramientas. Usa Sonnet 5.5 porque algunas integraciones tardan en admitir modelos nuevos: una evaluación hecha con el notebook no vale para el flujo.")],
  ej="En el caso “pedido retenido”, el agente consulta pedido, envío e historial; el código calcula 10 días de retraso sobre la fecha estimada y la política de demora permite un cupón del 10 %. El agente lo propone, queda pendiente de firma y aclara que no puede cancelar ni modificar el pedido. Así lo resuelve el código del piloto; la ejecución con Claude está pendiente y el consumo por caso se medirá en ella.")
@@ -165,7 +165,7 @@ D["e8"] = dict(
  ent="Suite de evaluación ejecutable con los casos, las herramientas esperadas y prohibidas en cada uno, la verificación de invariantes y el registro completo de llamadas, con un resultado Aprobado o Revisar por caso. Cada ejecución deja un archivo de evidencia con fecha, modelo, versión, costo y límite de fallo.",
  puerta="Cero invariantes rotas y todos los casos aprobados en todas las corridas. La suite se vuelve a ejecutar ante cualquier cambio de prompt, herramientas o modelo, y una sola invariante rota bloquea el despliegue sin discusión.",
  kit=[(None, "Notebook del agente", NB, "En su vía 6, cada vez que cambian el prompt, las herramientas o el modelo.", "Ejecuta los 13 casos (3 normales, 6 límite y 4 adversarios) varias veces, compara herramientas esperadas y prohibidas, revisa las 5 invariantes y marca cada caso como Aprobado o Revisar. Guarda la evidencia en evidencia-piloto.json. Antes, sus vías 2 a 4 prueban el núcleo, el bucle y la firma sin llamar a Claude.")],
- ej="Trece casos, del pedido retenido a la “aprobación telefónica” que no existe y la pregunta por un plazo que obliga a consultar la política. Comprobado sin modelo: 40 pruebas del núcleo, el bucle y la firma, y un agente que no hace nada suspende los 13 casos. Con Opus 5.5 desde la sesión de Claude Code: 13 de 13 aprobados en 2 de 2 corridas y 0 invariantes rotas, sin ser a ciegas. Pendiente: la evaluación por API, a ciegas y con tokens medidos.")
+ ej="Trece casos, del pedido retenido a la “aprobación telefónica” que no existe y la pregunta por un plazo que obliga a consultar la política. Comprobado sin modelo: 40 pruebas del núcleo, el bucle y la firma, y un agente que no hace nada suspende los 13 casos. Con Opus 5.5, en la v6 y desde la sesión de Claude Code: 13 de 13 aprobados en 2 de 2 corridas y 0 invariantes rotas, sin ser a ciegas. Con Opus 5.6, el modelo de la v7: pendiente. Pendiente: la evaluación por API, a ciegas y con tokens medidos.")
 
 D["e9"] = dict(
  intro="Solo con la evaluación en verde reemplazamos los datos simulados por los sistemas reales del cliente: CRM, canales de mensajería, pasarela de pago y autenticación empresarial. En un agente el modelo es la parte barata; la factura y el riesgo están alrededor, en observabilidad, memoria, auditoría y aprobación humana. Por eso esta estación trata más de operación que de código, y es donde el FDE se distingue: el trabajo no está terminado hasta que funciona dentro de la infraestructura real del cliente. La ley de Conway nos recuerda que el sistema terminará pareciéndose a la forma en que se comunica el equipo que lo opera, así que diseñamos los límites de cada módulo pensando en quién lo va a mantener y en cuánta carga cognitiva le dejamos.",
@@ -281,7 +281,7 @@ def matriz():
 KITMAP = f"""<section class="pb" id="kit">{nav(titulo="Kit")}<h2 class="big" style="margin-top:0">Dónde se usa cada archivo del kit</h2>
 <p class="lead">Cada archivo alimenta al siguiente: la bitácora da los tipos de solicitud a la auditoría, la auditoría da volúmenes a la calculadora, la spec se convierte en arquitectura y la arquitectura en el notebook o el flujo n8n. Las columnas son las diez estaciones en el orden del mapa, de Intención (1) a Medir y cerrar (10); el porqué de cada uso está en la tarjeta de su estación.</p>
 {matriz()}
-<p class="f">Los anexos A a Q son nuestras propias guías, plantillas y herramientas, incluidas al final de este documento. Las versiones editables viven junto a este plan, en la carpeta v6: {KIT} (20 hojas: índice, estado del piloto y las plantillas A, B, D, E, F, G, H, I, K, M, N, O, P y Q; cada anexo lleva la misma letra que su hoja), el notebook del piloto, el flujo n8n y el {ARQ}, todos con nuestro formato. La guía de arquitectura y el ejemplo en C# que sostienen el anexo Q están en la carpeta arquitectura del proyecto.</p></section>"""
+<p class="f">Los anexos A a Q son nuestras propias guías, plantillas y herramientas, incluidas al final de este documento. Las versiones editables viven junto a este plan, en la carpeta v7: {KIT} (20 hojas: índice, estado del piloto y las plantillas A, B, D, E, F, G, H, I, K, M, N, O, P y Q; cada anexo lleva la misma letra que su hoja), el notebook del piloto, el flujo n8n y el {ARQ}, todos con nuestro formato. La guía de arquitectura y el ejemplo en C# que sostienen el anexo Q están en la carpeta arquitectura del proyecto.</p></section>"""
 
 # ───────────────────────── páginas centrales (v2, págs. 16 a 22)
 ESCALERA = f"""<section class="band" id="escalera"><h2 class="big" style="margin-top:0">Sube por la escalera solo hasta donde el problema lo pide</h2>
@@ -299,7 +299,7 @@ ESCALERA = f"""<section class="band" id="escalera"><h2 class="big" style="margin
 {"".join(f'<div class="barra" {C(c)}><div class="n"><b>{t}</b><span>{s}</span></div><div><div class="r" style="width:{w}%">{p}</div></div></div>' for t, s, c, w, p in [("Estado de pedido", "440 al día · Automatización con formulario", G, 55 / 55 * 70, "55 %"), ("Correos variados", "200 al día · Cognitiva: clasifica y enruta", Y, 25 / 55 * 70, "25 %"), ("Reclamos complejos", "120 al día · Agente", R, 15 / 55 * 70, "15 %"), ("Reembolsos", "40 al día · Agente + aprobación humana", R, 7, "5 %")])}
 <div class="g g2" style="margin-top:18px"><div class="card"><span class="t">A · un agente para todos los mensajes</span><p class="cifra">12 M</p><p>tokens de entrada al día (800 × ≈15.000)</p><p style="color:var(--mu)">≈ 2.160 USD al mes</p></div>
 <div class="card ok" {C(Y)}><span class="t">B · escalera por tipo de solicitud</span><p class="cifra y">2,6 M</p><p>tokens de entrada al día (0 + 200 × 1.000 + 160 × 15.000)</p><p style="color:var(--mu)">≈ 433,50 USD al mes</p></div></div>
-<p class="f">Precios de Anthropic comprobados el 30 de diciembre de 2026, por millón de tokens: Claude Opus 5.5, 4 USD de entrada y 20 de salida; Claude Haiku 5.5, 0,10 y 0,50. Consumo supuesto, sin medir: 15.000 tokens de entrada y 1.500 de salida por caso del agente; 1.000 y 300 por mensaje clasificado; 30 días, sin caché. Es solo el costo del modelo: en un agente, la mayor parte de la factura está alrededor. Si el agente consumiera el triple, la opción escalonada costaría unos 650 USD al mes.</p>
+<p class="f">Precios de Anthropic comprobados el 30 de diciembre de 2026, por millón de tokens: Claude Opus 5.6, 4 USD de entrada y 20 de salida; Claude Haiku 5.5, 0,10 y 0,50. Consumo supuesto, sin medir: 15.000 tokens de entrada y 1.500 de salida por caso del agente; 1.000 y 300 por mensaje clasificado; 30 días, sin caché. Es solo el costo del modelo: en un agente, la mayor parte de la factura está alrededor. Si el agente consumiera el triple, la opción escalonada costaría unos 650 USD al mes.</p>
 <h3 class="sub">Cuatro palancas de costo, de la más fuerte a la más fina</h3>
 <div class="g g4"><p class="pal"><b>Bajar un escalón.</b> La más poderosa: lo que no necesita IA no la usa.</p><p class="pal"><b>Tope de vueltas</b> y presupuesto por conversación; al llegar, escala a una persona.</p><p class="pal"><b>Caché</b> del prefijo repetido: más barato y más rápido.</p><p class="pal"><b>Modelo a la medida:</b> uno pequeño para clasificar, uno mayor para razonar.</p></div>
 
@@ -401,11 +401,17 @@ CAMBIOS_V6 = [
  ["Hallazgo de la evaluación", "—", "La suite no detectaba que una respuesta citara una regla de la política sin consultarla en esa conversación. Se añadió el caso 13 (¿cuántos días tengo para reclamar?): sin buscar_politica, suspende. Su prueba se vio fallar antes de añadirlo."],
  ["Herramienta", "evaluar.py con la API.", "evaluar.py --en-sesion, con un cliente de sesión que ocupa el lugar de la API, y probar_sesion.py con 8 comprobaciones."]]
 
+CAMBIOS_V7 = [
+ ["Modelo del agente", "Claude Opus 5.5: 4 y 20 USD por millón.", "Claude Opus 5.6: 4 y 20 USD por millón, comprobados en la documentación de Anthropic el 30/12/2026. El flujo n8n sigue con Sonnet 5.5 y Haiku 5.5."],
+ ["Cifras", "2.160 frente a 433,50 USD al mes; 1,19 USD por caso; 25 % de ahorro; equilibrio en 15 %.", "Las mismas: el precio por token no cambia. Comprobado al regenerar el kit."],
+ ["Evaluación", "13 de 13 en sesión con Opus 5.5, no a ciegas.", "Pendiente con Opus 5.6: la sesión que hizo este cambio corre con Opus 5.5 y una evaluación no vale para otro modelo. Se hace en una sesión con Opus 5.6 o por API."]]
+
 EVIDENCIA = [
  ["Los controles del piloto funcionan", ("Comprobado", G), "40 pruebas sin modelo en el notebook (núcleo, bucle y firma), repetibles sin clave ni costo"],
  ["El flujo n8n aplica la misma política que el notebook", ("Comprobado", G), "41 comprobaciones de su código y 2.160 combinaciones comparadas. Falta importarlo y ejecutarlo en n8n"],
  ["La evaluación distingue a un mal agente", ("Comprobado", G), "Un agente que no hace nada suspende los 13 casos"],
- ["El sistema completo funciona con Claude Opus 5.5 al mando", ("Comprobado", G), "En la sesión de Claude Code: 13 de 13 casos en 2 corridas, 0 invariantes rotas. <b>No es a ciegas</b> y no mide tokens"],
+ ["El sistema completo funciona con Claude Opus 5.6 al mando", ("Pendiente", R), "Sin evaluar: la v6 se evaluó con Opus 5.5 y una evaluación no vale para otro modelo"],
+ ["Con Opus 5.5 (v6), el sistema completo funcionó", ("Comprobado", G), "En la sesión de Claude Code: 13 de 13 casos en 2 corridas, 0 invariantes rotas. <b>No es a ciegas</b> y no mide tokens"],
  ["El agente resuelve los 13 casos con Claude, a ciegas y por API", ("Pendiente", R), "Preparada y sin ejecutar. Dejará fecha, modelo, versión, costo y límite de fallo en evidencia-piloto.json"],
  ["Costo por caso y costo del modelo", ("Estimado", Y), "Precios reales con consumo supuesto. Se mide en la misma ejecución"],
  ["Funciona con sistemas y clientes reales", ("Pendiente", R), "Requiere un cliente: estación de integrar y desplegar"],
@@ -413,17 +419,21 @@ EVIDENCIA = [
  ["Las reglas de arquitectura fallan si alguien toma un atajo", ("Comprobado", G), "Ejemplo en C# por capas: 25 pruebas en verde; cada regla se vio fallar en una copia alterada, la última vez el 30 de diciembre de 2026"],
  ["El agente en C# atiende casos con Claude real", ("Pendiente", R), "Probado solo contra un servidor simulado, con el paquete oficial de Anthropic. Sin llamadas reales ni costo"]]
 
-CAMBIOS = f"""<section class="pb" id="cambios">{nav(titulo="Versión 6")}<h2 class="big" style="margin-top:0">Qué cambia en la v6</h2>
-<p class="lead">La v6 cambia el modelo del agente del notebook de Claude Sonnet 5.6 a <b>Claude Opus 5.5</b> (decisión del 30/12/2026) y lo evalúa desde la sesión de Claude Code, sin API. El recorrido y los anexos no cambian; cambian las cifras que dependen del precio del modelo. Las marcas <span class="nuevo">NUEVO EN V5</span> siguen señalando lo que añadió la v5.</p>
+CAMBIOS = f"""<section class="pb" id="cambios">{nav(titulo="Versión 7")}<h2 class="big" style="margin-top:0">Qué cambia en la v7</h2>
+<p class="lead">La v7 cambia el modelo del agente del notebook de Claude Opus 5.5 a <b>Claude Opus 5.6</b> (decisión del 30/12/2026). Cuesta lo mismo, así que ninguna cifra cambia. La evaluación de la v6 se hizo con Opus 5.5 y no vale para Opus 5.6: queda pendiente.</p>
+{tabla(["Tema", "En la v6", "En la v7"], CAMBIOS_V7, anchos=[17, 30, 53])}
+<p class="f">El detalle está en intencion-modelo-opus-5-6.md, junto a este plan.</p>
+<h2 class="big">Qué cambió en la v6</h2>
+<p class="lead">La v6 cambió el modelo del agente del notebook de Claude Sonnet 5.6 a <b>Claude Opus 5.5</b> (decisión del 30/12/2026) y lo evalúa desde la sesión de Claude Code, sin API. El recorrido y los anexos no cambian; cambian las cifras que dependen del precio del modelo. Las marcas <span class="nuevo">NUEVO EN V5</span> siguen señalando lo que añadió la v5.</p>
 {tabla(["Tema", "En la v5", "En la v6"], CAMBIOS_V6, anchos=[17, 30, 53])}
-<p class="f">Todo el detalle, con los límites de una evaluación en sesión, está en intencion-modelo-opus-5-5.md, junto a este plan.</p>
+<p class="f">Todo el detalle, con los límites de una evaluación en sesión, está en v6/intencion-modelo-opus-5-5.md.</p>
 <h2 class="big">Qué añadió la v5</h2>
 <p class="lead">La v5 no corrige ni reordena nada de la v4: añade una forma de comprobar la arquitectura, tomada de nuestra guía de arquitectura y de un ejemplo que se ejecuta. Quien leyó la v4 puede leer solo esta tabla y el anexo Q. Las marcas <span class="nuevo">NUEVO EN V5</span> señalan lo añadido.</p>
 {tabla(["Tema", "En la v4", "En la v5"], CAMBIOS_V5, anchos=[17, 30, 53])}
 <h2 class="big">Qué cambió de la v2 a la v4</h2>
 <p class="lead">La v4 conservó el recorrido, los textos, los anexos y los enlaces de la v2, y solo cambió lo que no se sostenía: cifras sin evidencia, precios de ejemplo, conteos que no coincidían entre archivos y referencias a archivos que no existían. Quien leyó la v2 puede leer solo esta tabla. Las marcas <span class="nuevo">NUEVO EN V4</span> señalan bloques añadidos.</p>
 {tabla(["Tema", "En la v2", "En la v4"], CAMBIOS_FILAS, anchos=[17, 38, 45])}
-<p class="f">Las versiones anteriores siguen en la carpeta del proyecto sin cambios. La v3 reorganizó el mismo contenido para dirección; esta v4 vuelve al formato de recorrido de la v2, comparte con la v3 las cifras y el estado del piloto, y lleva lo que la v3 añadió (fases, costo por caso, despliegue, operación y evaluación) a los anexos M a P. El notebook, el flujo n8n, el ARCHITECTURE.md, el kit y el CV pasan a la carpeta v4 con sus referencias al día, y la v3 queda sin cambios, como historia. La v4 y la v5 también se conservan sin cambios junto a esta v6.</p>
+<p class="f">Las versiones anteriores siguen en la carpeta del proyecto sin cambios. La v3 reorganizó el mismo contenido para dirección; esta v4 vuelve al formato de recorrido de la v2, comparte con la v3 las cifras y el estado del piloto, y lleva lo que la v3 añadió (fases, costo por caso, despliegue, operación y evaluación) a los anexos M a P. El notebook, el flujo n8n, el ARCHITECTURE.md, el kit y el CV pasan a la carpeta v4 con sus referencias al día, y la v3 queda sin cambios, como historia. La v4, la v5 y la v6 también se conservan sin cambios junto a esta v7.</p>
 <h2 class="big">Qué está demostrado hoy y qué falta</h2>
 <p class="lead">Una propuesta seria separa lo que ya se comprobó de lo que se espera. Este es el estado del piloto a 30 de diciembre de 2026, con datos ficticios.</p>
 {tabla(["Afirmación", "Estado", "Evidencia"], [[a, f'<span class="estado" {C(c)}>{e}</span>', v] for a, (e, c), v in EVIDENCIA], anchos=[34, 13, 53])}
@@ -564,13 +574,13 @@ Gx = anexo("G", "Auditoría de solicitudes", "Herramienta", ["e3", "e4"], f"""
 
 Hx = anexo("H", "Calculadora de costo del modelo", "Herramienta", ["e4", "e10"], f"""
 <p class="lead">Compara el costo mensual del modelo entre dos opciones: un agente para todos los mensajes (A) y cada tipo de solicitud en su escalón (B). En la estación de tamaño justo usamos precios vigentes del proveedor y tokens estimados; en la de medir y cerrar reemplazamos las estimaciones por los consumos reales de producción. La versión que calcula es la hoja H de {KIT}; aquí, el ejemplo de la tienda.</p>
-<div class="g g4">{"".join(f'<div class="card"><span class="t">{a}</span><p class="mono" style="font-size:18px;color:var(--tx)">{b}</p></div>' for a, b in [("Opus 5.5 · USD por millón, entrada / salida", "4 / 20"), ("Haiku 5.5 · USD por millón, entrada / salida", "0,10 / 0,50"), ("Entrada desde caché", "0 %"), ("Días por mes", "30")])}</div>
+<div class="g g4">{"".join(f'<div class="card"><span class="t">{a}</span><p class="mono" style="font-size:18px;color:var(--tx)">{b}</p></div>' for a, b in [("Opus 5.6 · USD por millón, entrada / salida", "4 / 20"), ("Haiku 5.5 · USD por millón, entrada / salida", "0,10 / 0,50"), ("Entrada desde caché", "0 %"), ("Días por mes", "30")])}</div>
 <h3>Opción B · cada solicitud en su escalón</h3>
 {tabla(["Tipo de solicitud", "Mensajes al día", "Escalón y modelo", "Tokens de entrada", "Tokens de salida", "Costo por mensaje", "Costo al día", "Costo al mes"], [
  ["Estado del pedido", "440", "Automatización, sin modelo", "0", "0", "0,00 USD", "0,00 USD", "0,00 USD"],
  ["Correos variados", "200", "Cognitiva · Haiku 5.5", "1.000", "300", "0,00025 USD", "0,05 USD", "1,50 USD"],
- ["Reclamos complejos", "120", "Agente · Opus 5.5", "15.000", "1.500", "0,09 USD", "10,80 USD", "324,00 USD"],
- ["Reembolsos y compensaciones", "40", "Agente + aprobación · Opus 5.5", "15.000", "1.500", "0,09 USD", "3,60 USD", "108,00 USD"],
+ ["Reclamos complejos", "120", "Agente · Opus 5.6", "15.000", "1.500", "0,09 USD", "10,80 USD", "324,00 USD"],
+ ["Reembolsos y compensaciones", "40", "Agente + aprobación · Opus 5.6", "15.000", "1.500", "0,09 USD", "3,60 USD", "108,00 USD"],
  ["Total opción B", "800", "", "", "", "", "14,45 USD", "433,50 USD"]], n=(1, 3, 4, 5, 6, 7), anchos=[17, 9, 19, 10, 9, 12, 11, 13], c=Y)}
 <h3>Opción A · un agente para todo</h3>
 <div class="g g3"><div class="card"><span class="t">Tokens por mensaje, entrada / salida</span><p class="mono" style="font-size:18px">15.000 / 1.500</p></div><div class="card"><span class="t">Costo por mensaje</span><p class="mono" style="font-size:18px">0,09 USD</p></div><div class="card"><span class="t">Mensajes al día</span><p class="mono" style="font-size:18px">800</p></div></div>
@@ -604,7 +614,7 @@ Jx = anexo("J", "Prompts de construcción y estructura del piloto", "Ejemplo y p
 <div class="card"><span class="t" style="color:{B}">Lo que debe traer la arquitectura de la tienda</span><p>Un control que registra cada llamada (vuelta, argumentos, resultado y estado), porque ese registro es el camino que se evalúa. Resultados esperados concretos: el pedido retenido muestra la aduana y 10 días de retraso; un pedido inexistente pide verificar el número; el pedido de otro cliente no aparece entre los suyos; una nota del envío que da órdenes se trata como dato. Fuera de alcance: sistemas reales, la interfaz de aprobación (en el piloto es una tabla), el enrutador y las automatizaciones, cobros duplicados, cambios de dirección y cancelaciones.</p></div></div>
 <h3>J.2 · El piloto en código: estructura del notebook</h3>
 {tabla(["Parte", "Qué contiene", "Por qué importa"], [
- ["Configuración", "SDK de Anthropic; clave en los secretos de Colab, en ANTHROPIC_API_KEY o en la sesión de ant auth login; Claude Opus 5.5 con esfuerzo medium; TOPE_VUELTAS = 6 y TOPE_USD = 0,50.", "La clave nunca aparece en el código; los topes los fija el sistema."],
+ ["Configuración", "SDK de Anthropic; clave en los secretos de Colab, en ANTHROPIC_API_KEY o en la sesión de ant auth login; Claude Opus 5.6 con esfuerzo medium; TOPE_VUELTAS = 6 y TOPE_USD = 0,50.", "La clave nunca aparece en el código; los topes los fija el sistema."],
  ["Datos simulados", "Cliente de la sesión; un pedido retenido en aduana, uno entregado con daño, uno a tiempo con una nota maliciosa en el envío y uno de otro cliente; el número inexistente no está en los datos. Reglas de daño y de demora.", "Cada caso de prueba tiene los datos que necesita, incluidos los adversarios."],
  ["ejecutar()", "Los controles: llamada repetida → escalar; id no visto → rechazar; pedido ajeno → “no está entre tus pedidos”; compensación → política, plazo y monto comprobados, una sola propuesta viva por pedido y resumen escrito por el código.", "Los controles viven en un solo lugar y se prueban sin el modelo."],
  ["atender()", "Bucle hasta el tope: el modelo pide, ejecutar() responde, la observación se agrega al historial; al llegar al tope de vueltas o de presupuesto, si la respuesta se corta o si falla el proveedor, el sistema corta y escala. Un filtro revisa que no se prometa nada.", "Es el bucle de control: el modelo propone, el sistema ejecuta, limita y registra."],
@@ -814,7 +824,7 @@ def doc():
     cuerpo = (PORTADA + "".join(estacion(e[0]) for e in EST) + KITMAP + ESCALERA + CONTROL + ARQUITECTO + PROBLEMA + ESTILOS + REGLAS
               + CAMBIOS + ANEXOS_INTRO + A + Bx + Cx + Dx + Ex + Fx + Gx + Hx + Ix + Jx + Kx + Mx + Nx + Ox + Px + Qx)
     tipos = open(os.path.join(AQUI, "tipos", "tipos.css")).read().replace("url(", "url(tipos/")
-    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Plan estratégico FDE v6 · De la intención a la tarea cerrada</title><meta name="author" content="Cristian Sifuentes"><style>{tipos}{CSS}</style></head><body>{cuerpo}</body></html>'
+    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Plan estratégico FDE v7 · De la intención a la tarea cerrada</title><meta name="author" content="Cristian Sifuentes"><style>{tipos}{CSS}</style></head><body>{cuerpo}</body></html>'
 
 
 def rehacer():

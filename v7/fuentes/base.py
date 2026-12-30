@@ -22,7 +22,7 @@ PG = {}  # página de cada anexo y sección; se llena en la segunda pasada
 
 CSS = """
 @page{size:1100px 1556px;margin:46px 0 62px;background:#171716;
- @bottom-left{content:"cristian_ · Plan estratégico · v6";font:500 10.5px 'JetBrains Mono';color:#6f6a5f;padding-left:52px}
+ @bottom-left{content:"cristian_ · Plan estratégico · v7";font:500 10.5px 'JetBrains Mono';color:#6f6a5f;padding-left:52px}
  @bottom-right{content:counter(page);font:500 10.5px 'JetBrains Mono';color:#6f6a5f;padding-right:52px}}
 @page:first{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 :root{--bg:#171716;--band:#1f1f1d;--card:#222220;--card2:#1b1b19;--tx:#EFE7D6;--mu:#AAA394;--dim:#7d776b;--ln:#3a3934}

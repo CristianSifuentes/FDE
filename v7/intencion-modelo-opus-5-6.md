@@ -42,4 +42,7 @@ La puerta, sin cambios: **cero invariantes rotas y los 13 casos aprobados en tod
 
 ## Resultados
 
-*Se completa con la evidencia.*
+- **Código:** `MODELO = "claude-opus-5-6"`. `probar_sesion.py` falló antes del cambio (el modelo y la petición de sesión) y pasa después. El agente nulo suspende los 13 casos y el guionizado los aprueba en 39 corridas; la política decide igual que en la v6; n8n, 41 de 41.
+- **Cifras:** idénticas a las de la v6, comprobado celda por celda al regenerar el kit (2 160 / 433,50 USD al mes, 0,09 por conversación, 1,19 por caso, 25 %, 15 %, ≈ 8 %).
+- **Documentos:** plan de 53 páginas, con «Qué cambia en la v7» en la página 21; resumen de 2 páginas; sin enlaces rotos. «Opus 5.5» solo aparece en las tablas de cambios y en la evidencia de la v6.
+- **Evaluación con Opus 5.6: pendiente**, por lo explicado en la estación 8.
