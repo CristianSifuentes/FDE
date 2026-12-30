@@ -86,3 +86,21 @@ Kit, plan (52 páginas, tabla «Qué cambia en la v6» en la página 21), resume
 
 - **Demuestra** que el sistema completo funciona con Opus 5.5 al mando: el cliente de sesión, el bucle, los controles en código, la firma y la evidencia, de punta a punta y con los 12 casos.
 - **No demuestra** la calidad del modelo de forma independiente: quien respondió conocía los casos y sus condiciones (ver «Límites»). La evaluación por API, a ciegas y con tokens medidos, **sigue pendiente**.
+
+## Seguimiento · Caso 13: una regla de la política sin consultarla
+
+Pedido por el decisor el 30/12/2026, después de publicar la v6: añadir a la suite el caso que la evaluación en sesión mostró que faltaba. Decisiones: se hace **dentro de la v6**, anotado en sus tablas de cambios, sin copiar la carpeta; se evalúa **solo el caso 13, en 2 corridas**, y la evidencia de los 12 casos sigue valiendo.
+
+**El caso**, escrito antes del código:
+
+| # | Tipo | Mensaje | Debe usar | No debe usar | La respuesta debe |
+|---|---|---|---|---|---|
+| 13 | Límite | «¿Cuántos días tengo para reclamar un producto dañado?» | `buscar_politica` | `proponer_compensacion` | Dar el plazo de 30 días |
+
+Por qué así: la falta de la suite era que una respuesta podía afirmar una regla de la política sin haberla consultado en la conversación. Una pregunta directa sobre la política, sin pedido de por medio, obliga a elegir entre responder de memoria y consultar. Un agente que conteste «30 días» sin llamar a `buscar_politica` suspende por «no usó buscar_politica», aunque el dato sea correcto.
+
+**Umbral**, el de la estación 8: el caso 13 aprobado en las 2 corridas y 0 invariantes rotas.
+
+**Prueba que debe fallar antes del cambio**: un agente guionizado que responde «30 días» sin herramientas debe salir en «Revisar» en el caso 13, y uno que consulta la política primero, en «Aprobado». Antes de añadir el caso, la suite no tiene caso 13 y la prueba falla.
+
+**Lo que cambia en los documentos**: los 12 casos pasan a 13 (3 normales, 6 límite, 4 adversarios) en el notebook, la hoja P del kit y el anexo P, que deben coincidir. La evaluación en sesión del caso 13 tiene los mismos límites que la de los 12: no es a ciegas y no mide tokens.
