@@ -51,24 +51,25 @@ Palantir made the role famous. Today AI companies look for it everywhere, becaus
 
 ## Profile
 
-📄 [Cristian Sifuentes · Forward Deployed Engineer (CV, PDF)](v4/Cristian_Sifuentes_CV-v4.pdf)
+📄 [Cristian Sifuentes · Forward Deployed Engineer (CV, PDF)](v5/Cristian_Sifuentes_CV-v5.pdf)
 
 ---
 
-## Materials · v4 (current)
+## Materials · v5 (current)
 
-The same ten-station route as v2, with its data corrected, every result labelled as proven, estimated or pending, and four new annexes (measurement, work plan, operation, evaluation). What changed and why is on page 21 of the plan.
+The same ten-station route as v4, unchanged, plus annex Q · **verifiable architecture**: quality scenarios with numbers, decisions that say when they get reviewed, architecture rules that fail on their own (and were seen failing), and an exit test the customer passes without us. What changed is on page 21 of the plan.
 
 | File | What it is |
 |---|---|
-| 📄 [Executive summary (PDF)](v4/Resumen-ejecutivo-FDE-v4.pdf) | Two pages for a first conversation |
-| 🗺️ [Plan estratégico FDE v4 (PDF)](v4/Plan-estrategico-FDE-v4.pdf) | 48 pages: ten stations, kit map and annexes A–P, fully clickable |
-| 🧰 [Kit FDE v4 (Excel)](v4/Kit-FDE-v4.xlsx) | 19 sheets; each annex of the plan carries the letter of its sheet |
-| 🤖 [Complaints agent · pilot (notebook)](v4/agente-reclamos-piloto-v4.ipynb) | Python with the Anthropic SDK: the model proposes, code checks, a person signs. 40 checks run without a key |
-| 🔀 [After-sales with complaints agent (n8n workflow)](v4/posventa-agente-reclamos-v4.n8n.json) | The same agent as an n8n flow: router, Claude agent, memory and tools |
-| 🧱 [ARCHITECTURE.md](v4/ARCHITECTURE.md) | Modules, decisions and known risks of the pilot |
+| 📄 [Executive summary (PDF)](v5/Resumen-ejecutivo-FDE-v5.pdf) | Two pages for a first conversation |
+| 🗺️ [Plan estratégico FDE v5 (PDF)](v5/Plan-estrategico-FDE-v5.pdf) | 52 pages: ten stations, kit map and annexes A–Q, fully clickable |
+| 🧰 [Kit FDE v5 (Excel)](v5/Kit-FDE-v5.xlsx) | 20 sheets; each annex of the plan carries the letter of its sheet |
+| 🤖 [Complaints agent · pilot (notebook)](v5/agente-reclamos-piloto-v5.ipynb) | Python with the Anthropic SDK: the model proposes, code checks, a person signs. 40 checks run without a key |
+| 🔀 [After-sales with complaints agent (n8n workflow)](v5/posventa-agente-reclamos-v5.n8n.json) | The same agent as an n8n flow: router, Claude agent, memory and tools |
+| 🧩 [Complaints agent · layered C# (.NET 10)](arquitectura/ejemplo) | The same agent with Clean Architecture: Claude behind a port, 25 model-free tests, architecture rules that fail when the design is broken |
+| 🧱 [ARCHITECTURE.md](v5/ARCHITECTURE.md) | Modules, quality scenarios, decisions with review conditions, and known risks of the pilot |
 
-How to run and regenerate everything: [v4/README.md](v4/README.md). The pilot uses fictitious data; its evaluation with Claude is still pending.
+How to run and regenerate everything: [v5/README.md](v5/README.md). The pilot uses fictitious data; its evaluation with Claude is still pending.
 
 ## Study guides
 
@@ -76,10 +77,13 @@ How to run and regenerate everything: [v4/README.md](v4/README.md). The pilot us
 |---|---|
 | 🧠 [Prompt engineering](prompt-engineering/guia-prompt-engineering-claude.md) | Guide and notes on prompting Claude, with links and validity notes |
 | 🗂️ [Context engineering](context-engineering/guia-context-engineering-claude.md) | Guide on what goes in the context, where and when, with links and validity notes |
+| 🏛️ [Software architecture](arquitectura/guia-arquitectura-claude.md) | 13 chapters on building Claude systems someone else can understand, change and operate, with a runnable C# example ([PDF](arquitectura/guia-arquitectura-claude.pdf)) |
 
-## Previous version · v2
+## Previous versions
 
-[Plan v2 (PDF)](Plan-estrategico-FDE-v2.pdf) · [Kit (Excel)](Kit-FDE.xlsx) · [pilot notebook](agente-reclamos-piloto.ipynb) · [n8n workflow](posventa-agente-reclamos.n8n.json) · [CV](Cristian_Sifuentes_Final.pdf). Kept unchanged for reference.
+**v4:** [plan (PDF)](v4/Plan-estrategico-FDE-v4.pdf) · [kit](v4/Kit-FDE-v4.xlsx) · [README](v4/README.md). Kept unchanged.
+
+**v2:** [Plan v2 (PDF)](Plan-estrategico-FDE-v2.pdf) · [Kit (Excel)](Kit-FDE.xlsx) · [pilot notebook](agente-reclamos-piloto.ipynb) · [n8n workflow](posventa-agente-reclamos.n8n.json) · [CV](Cristian_Sifuentes_Final.pdf). Kept unchanged for reference.
 
 ---
 
