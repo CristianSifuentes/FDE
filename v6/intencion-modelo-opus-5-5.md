@@ -78,6 +78,10 @@ Límites, escritos antes de medir para no confundirlos con resultados:
 
 En la primera corrida del caso 11, la respuesta citó la regla de los 7 días **sin consultar `buscar_politica` en esa conversación**: la sesión la conocía de conversaciones anteriores. Eso incumple la instrucción «responde solo con datos que obtengas de tus herramientas», y el caso salió aprobado igual, porque la suite comprueba herramientas esperadas y prohibidas, invariantes y patrones en el texto, no de dónde sale cada dato que se afirma. En la segunda corrida se consultó la política antes de responder. Con un modelo por API, cada conversación empieza sin memoria y este desliz no puede ocurrir igual, pero la falta de la suite sí existe: **queda como hallazgo** para un caso nuevo (afirmar una regla sin haberla consultado).
 
+### Cifras y documentos
+
+Kit, plan (52 páginas, tabla «Qué cambia en la v6» en la página 21), resumen (2 páginas) y CV regenerados. Las cifras del plan coinciden con las del kit: 2 160 y 433,50 USD al mes, 0,09 por conversación, 1,19 por caso, 25 % de ahorro, equilibrio en 15 % y el modelo ≈ 8 % del costo. Sin enlaces internos rotos. Las cifras de la v5 solo aparecen en las tablas de cambios, como historia.
+
 ### Lo que esto demuestra y lo que no
 
 - **Demuestra** que el sistema completo funciona con Opus 5.5 al mando: el cliente de sesión, el bucle, los controles en código, la firma y la evidencia, de punta a punta y con los 12 casos.
