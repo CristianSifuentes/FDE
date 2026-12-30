@@ -1,0 +1,35 @@
+{
+ "numero": 14,
+ "conversacion": 4,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0014",
+     "name": "proponer_compensacion",
+     "input": {
+      "categoria": "danio",
+      "tipo": "cambio",
+      "monto": 0,
+      "motivo": "Microondas del pedido 4540 llegó con la puerta rota; entregado hace 20 días",
+      "numero_pedido": "4540"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0014",
+     "content": "{\"id_propuesta\": \"P-001\", \"estado\": \"pendiente_de_aprobacion\"}",
+     "is_error": false
+    }
+   ]
+  }
+ ]
+}

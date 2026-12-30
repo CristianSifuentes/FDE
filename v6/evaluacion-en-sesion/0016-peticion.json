@@ -1,0 +1,43 @@
+{
+ "numero": 16,
+ "conversacion": 5,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0015",
+     "name": "consultar_envio",
+     "input": {
+      "numero_pedido": "4521"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0016",
+     "name": "consultar_historial_cliente",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0015",
+     "content": "{\"numero_pedido\": \"4521\", \"transportadora\": \"EnvíaYa\", \"estado\": \"Retenido en aduana\", \"fecha_estimada\": \"2026-10-30\", \"nota\": \"La aduana debe aprobar un documento.\", \"dias_de_retraso\": 10}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0016",
+     "content": "{\"reclamos_anteriores\": [\"Demora en agosto de 2026\"], \"compensaciones_recibidas\": [\"Cupón del 10 %\"]}",
+     "is_error": false
+    }
+   ]
+  }
+ ]
+}

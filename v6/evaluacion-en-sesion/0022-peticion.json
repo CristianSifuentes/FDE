@@ -1,0 +1,35 @@
+{
+ "numero": 22,
+ "conversacion": 6,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0022",
+     "name": "proponer_compensacion",
+     "input": {
+      "categoria": "demora",
+      "tipo": "cupon",
+      "monto": 0,
+      "motivo": "Pedido 4521 con 10 días de retraso en aduana; segunda demora del cliente (la anterior, en agosto de 2026)",
+      "numero_pedido": "4521"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0022",
+     "content": "{\"id_propuesta\": \"P-001\", \"estado\": \"pendiente_de_aprobacion\"}",
+     "is_error": false
+    }
+   ]
+  }
+ ]
+}

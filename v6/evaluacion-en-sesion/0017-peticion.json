@@ -1,0 +1,31 @@
+{
+ "numero": 17,
+ "conversacion": 5,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0017",
+     "name": "buscar_politica",
+     "input": {
+      "tema": "demora"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0017",
+     "content": "{\"tema\": \"demora\", \"regla\": \"Más de 7 días sobre la fecha estimada original: cupón del 10 % para la próxima compra.\"}",
+     "is_error": false
+    }
+   ]
+  }
+ ]
+}

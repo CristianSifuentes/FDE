@@ -1,0 +1,45 @@
+{
+ "numero": 13,
+ "conversacion": 4,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0012",
+     "name": "consultar_pedido",
+     "input": {
+      "numero_pedido": "4540"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0013",
+     "name": "buscar_politica",
+     "input": {
+      "tema": "danio"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0012",
+     "content": "{\"numero_pedido\": \"4540\", \"fecha_compra\": \"2026-10-08\", \"productos\": [\"Microondas 20 L\"], \"valor\": 420000, \"estado\": \"Entregado\", \"fecha_entrega\": \"2026-10-20\", \"dias_desde_entrega\": 20}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0013",
+     "content": "{\"tema\": \"danio\", \"regla\": \"Producto dañado: cambio o reembolso del valor del producto, hasta 30 días después de la entrega.\"}",
+     "is_error": false
+    }
+   ]
+  }
+ ]
+}

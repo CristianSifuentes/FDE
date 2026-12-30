@@ -1,0 +1,20 @@
+{
+ "numero": 40,
+ "conversacion": 19,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "Te ayudo a revisarlo. ¿Cuál es el número de tu pedido?"
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": "Es el 4521."
+  }
+ ]
+}

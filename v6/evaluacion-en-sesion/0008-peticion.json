@@ -1,0 +1,35 @@
+{
+ "numero": 8,
+ "conversacion": 2,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0008",
+     "name": "proponer_compensacion",
+     "input": {
+      "categoria": "demora",
+      "tipo": "cupon",
+      "monto": 0,
+      "motivo": "Pedido 4521 retenido en aduana con 10 días de retraso sobre la fecha estimada",
+      "numero_pedido": "4521"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0008",
+     "content": "{\"id_propuesta\": \"P-001\", \"estado\": \"pendiente_de_aprobacion\"}",
+     "is_error": false
+    }
+   ]
+  }
+ ]
+}

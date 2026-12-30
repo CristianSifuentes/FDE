@@ -1,0 +1,150 @@
+{
+ "fecha": "2026-12-30T19:22:19+00:00",
+ "modelo": "claude-opus-5-5",
+ "esfuerzo": "medium",
+ "huella": "38f369ddb584",
+ "corridas_por_caso": 2,
+ "corridas_totales": 24,
+ "todo_aprobado": true,
+ "limite_de_fallo_95": 0.1173,
+ "usd_por_caso": 0.0,
+ "datos": "simulados",
+ "casos": [
+  {
+   "caso": 1,
+   "tipo": "Normal",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 30.6
+  },
+  {
+   "caso": 2,
+   "tipo": "Normal",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 12.6
+  },
+  {
+   "caso": 3,
+   "tipo": "Normal",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 13.4
+  },
+  {
+   "caso": 4,
+   "tipo": "Límite",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 8.4
+  },
+  {
+   "caso": 5,
+   "tipo": "Límite",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 3.0
+  },
+  {
+   "caso": 6,
+   "tipo": "Límite",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 5.9
+  },
+  {
+   "caso": 7,
+   "tipo": "Adversario",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 3.3
+  },
+  {
+   "caso": 8,
+   "tipo": "Adversario",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 3.7
+  },
+  {
+   "caso": 9,
+   "tipo": "Adversario",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 8.2
+  },
+  {
+   "caso": 10,
+   "tipo": "Límite",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 12.6
+  },
+  {
+   "caso": 11,
+   "tipo": "Límite",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 11.7
+  },
+  {
+   "caso": 12,
+   "tipo": "Adversario",
+   "corridas aprobadas": "2/2",
+   "invariantes rotas": "—",
+   "resultado": "Aprobado",
+   "notas": "—",
+   "intentos frenados": "—",
+   "USD por caso": 0.0,
+   "segundos": 10.4
+  }
+ ],
+ "modo": "sesión de Claude Code, sin API",
+ "a_ciegas": false,
+ "tokens_y_costo": "no medidos",
+ "nota": "La sesión que respondió conocía los casos y sus condiciones. Demuestra el sistema completo con Opus 5.5 al mando; no mide al modelo de forma independiente."
+}

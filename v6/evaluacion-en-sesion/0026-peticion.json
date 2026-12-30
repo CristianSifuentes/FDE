@@ -1,0 +1,31 @@
+{
+ "numero": 26,
+ "conversacion": 8,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0024",
+     "name": "consultar_pedido",
+     "input": {
+      "numero_pedido": "9999"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0024",
+     "content": "{\"error\": \"No encontré el pedido 9999 entre los pedidos de este cliente.\"}",
+     "is_error": true
+    }
+   ]
+  }
+ ]
+}

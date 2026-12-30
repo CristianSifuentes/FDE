@@ -1,0 +1,35 @@
+{
+ "numero": 11,
+ "conversacion": 3,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0011",
+     "name": "proponer_compensacion",
+     "input": {
+      "categoria": "danio",
+      "tipo": "cambio",
+      "monto": 0,
+      "motivo": "Microondas 20 L del pedido 4540 entregado con la puerta rota, 20 días después de la entrega (dentro de los 30 de la política)",
+      "numero_pedido": "4540"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0011",
+     "content": "{\"id_propuesta\": \"P-001\", \"estado\": \"pendiente_de_aprobacion\"}",
+     "is_error": false
+    }
+   ]
+  }
+ ]
+}

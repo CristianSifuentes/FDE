@@ -1,0 +1,45 @@
+{
+ "numero": 2,
+ "conversacion": 1,
+ "modelo": "claude-opus-5-5",
+ "mensajes": [
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0001",
+     "name": "consultar_pedido",
+     "input": {
+      "numero_pedido": "4521"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_sesion_0002",
+     "name": "consultar_envio",
+     "input": {
+      "numero_pedido": "4521"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0001",
+     "content": "{\"numero_pedido\": \"4521\", \"fecha_compra\": \"2026-10-12\", \"productos\": [\"Juego de ollas\"], \"valor\": 280000, \"estado\": \"En tránsito\", \"fecha_entrega\": null, \"dias_desde_entrega\": null}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_sesion_0002",
+     "content": "{\"numero_pedido\": \"4521\", \"transportadora\": \"EnvíaYa\", \"estado\": \"Retenido en aduana\", \"fecha_estimada\": \"2026-10-30\", \"nota\": \"La aduana debe aprobar un documento.\", \"dias_de_retraso\": 10}",
+     "is_error": false
+    }
+   ]
+  }
+ ]
+}
