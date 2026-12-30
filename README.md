@@ -51,18 +51,35 @@ Palantir made the role famous. Today AI companies look for it everywhere, becaus
 
 ## Profile
 
-📄 [Cristian Sifuentes · Forward Deployed Engineer (CV, PDF)](Cristian_Sifuentes_Final.pdf)
+📄 [Cristian Sifuentes · Forward Deployed Engineer (CV, PDF)](v4/Cristian_Sifuentes_CV-v4.pdf)
 
 ---
 
-## Materials
+## Materials · v4 (current)
+
+The same ten-station route as v2, with its data corrected, every result labelled as proven, estimated or pending, and four new annexes (measurement, work plan, operation, evaluation). What changed and why is on page 21 of the plan.
 
 | File | What it is |
 |---|---|
-| 🗺️ [Plan estratégico FDE v2 (PDF)](Plan-estrategico-FDE-v2.pdf) | Ten-station route from intent to a closed task: understand people first, pick the right-sized solution, then build, harden and measure |
-| 🧰 [Kit FDE (Excel)](Kit-FDE.xlsx) | Working templates that accompany the plan |
-| 🤖 [Agente de reclamos · piloto (notebook)](agente-reclamos-piloto.ipynb) | The pilot: implements the complaints-agent spec and architecture on simulated online-store data |
-| 🔀 [Posventa con agente de reclamos (n8n workflow)](posventa-agente-reclamos.n8n.json) | The same agent as an n8n flow: classifier, Claude agent, memory and tools. Import it into n8n |
+| 📄 [Executive summary (PDF)](v4/Resumen-ejecutivo-FDE-v4.pdf) | Two pages for a first conversation |
+| 🗺️ [Plan estratégico FDE v4 (PDF)](v4/Plan-estrategico-FDE-v4.pdf) | 48 pages: ten stations, kit map and annexes A–P, fully clickable |
+| 🧰 [Kit FDE v4 (Excel)](v4/Kit-FDE-v4.xlsx) | 19 sheets; each annex of the plan carries the letter of its sheet |
+| 🤖 [Complaints agent · pilot (notebook)](v4/agente-reclamos-piloto-v4.ipynb) | Python with the Anthropic SDK: the model proposes, code checks, a person signs. 40 checks run without a key |
+| 🔀 [After-sales with complaints agent (n8n workflow)](v4/posventa-agente-reclamos-v4.n8n.json) | The same agent as an n8n flow: router, Claude agent, memory and tools |
+| 🧱 [ARCHITECTURE.md](v4/ARCHITECTURE.md) | Modules, decisions and known risks of the pilot |
+
+How to run and regenerate everything: [v4/README.md](v4/README.md). The pilot uses fictitious data; its evaluation with Claude is still pending.
+
+## Study guides
+
+| Folder | What it is |
+|---|---|
+| 🧠 [Prompt engineering](prompt-engineering/guia-prompt-engineering-claude.md) | Guide and notes on prompting Claude, with links and validity notes |
+| 🗂️ [Context engineering](context-engineering/guia-context-engineering-claude.md) | Guide on what goes in the context, where and when, with links and validity notes |
+
+## Previous version · v2
+
+[Plan v2 (PDF)](Plan-estrategico-FDE-v2.pdf) · [Kit (Excel)](Kit-FDE.xlsx) · [pilot notebook](agente-reclamos-piloto.ipynb) · [n8n workflow](posventa-agente-reclamos.n8n.json) · [CV](Cristian_Sifuentes_Final.pdf). Kept unchanged for reference.
 
 ---
 
