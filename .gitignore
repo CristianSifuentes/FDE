@@ -60,4 +60,5 @@ nunit-*.xml
 context-engineering/recursos/
 prompt-engineering/clase-*/
 prompt-engineering/actualizados/
+arquitectura/recursos/
 .DS_Store

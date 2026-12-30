@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Aplicacion/Aplicacion.csproj" />
+    <PackageReference Include="Anthropic" Version="13.25.0" />
+  </ItemGroup>
+</Project>
