@@ -1,0 +1,94 @@
+# Agente de reclamos · arquitectura del piloto
+
+Versión 3 · diciembre de 2026 · datos ficticios
+
+## Propósito
+
+Resolver reclamos y reembolsos de una tienda en línea sin que el cliente espere a una persona, con firma humana para cualquier compensación.
+
+## Qué no es
+
+- No es un agente para todos los mensajes: el estado de pedido se responde sin IA y los correos variados van a su área.
+- No ejecuta reembolsos ni modifica pedidos. No tiene herramientas para hacerlo.
+- No es la fuente de verdad de ningún dato.
+- No está en producción ni conectado a sistemas reales.
+
+## Diagrama
+
+```mermaid
+flowchart LR
+    C[Cliente] --> K[Canal: fija la identidad]
+    K --> E[Enrutador: modelo pequeño]
+    E --> R[Rastreo sin IA]
+    E --> D[Área encargada]
+    E --> A[Agente: tope de 6 vueltas]
+    A <--> S[Pedidos, envíos, historial]
+    A --> X[Controles en código]
+    X --> Q[Cola: una persona firma]
+    X --> L[Registro sin texto del cliente]
+```
+
+## Módulos
+
+| Módulo | Notebook | n8n |
+|---|---|---|
+| Datos e identidad | `PEDIDOS`, `ENVIOS`, `CLIENTE_SESION`, `HOY` | Nodo *Datos de prueba* |
+| Política | `REGLAS`, `elegible()` | Nodo *Política* y `proponer_compensacion` |
+| Controles | `ejecutar()` | Código de cada herramienta y *Revisar respuesta* |
+| Bucle | `atender()` | Nodo *Agente de reclamos* |
+| Firma | `decidir()`, `ejecutar_aprobadas()` | Por conectar en *Cola y registro* |
+| Registro | `linea_registro()` | Por conectar en *Cola y registro* |
+| Evaluación | `evaluar()`, `guardar_evidencia()` | No existe: se usa la del notebook |
+
+El notebook incluye el agente, no el enrutador ni el rastreo. Esos dos solo están en n8n.
+
+## Dónde vive cada control
+
+| Control | Notebook | n8n |
+|---|---|---|
+| Identidad fijada por el sistema | Sí | Sí, simulada |
+| Política, plazo y monto en código | Sí | Sí |
+| Número de pedido ya visto | Rechaza | Lo señala a quien firma |
+| Llamadas repetidas | Corta al momento | Se frena al final |
+| Una propuesta viva por pedido | Sí, en toda la cola | Solo dentro de un mismo mensaje |
+| Tope de 6 vueltas | Sí | Sí |
+| Presupuesto por conversación | Sí | Falta |
+| Respuesta cortada por longitud | Sí | Falta |
+| Caída del proveedor | Escala | Sin comprobar en n8n |
+| Filtro de promesas | Sí | Sí |
+| Firma y ejecución única | Sí, simulada | Falta conectar |
+
+## Decisiones
+
+| Decisión | Descartado | Por qué |
+|---|---|---|
+| Enrutador antes del agente | Un agente para todo | Menos costo y menos lugares donde equivocarse |
+| Controles en código | Solo instrucciones | Una instrucción orienta, no garantiza |
+| Un solo desplegable modular | Microservicios | Equipo pequeño y trazas cortas |
+| Firma única para toda compensación | Automática bajo un monto | Empezar seguro; revisar con datos |
+| Escalar si falla el proveedor | Reintentar u otro proveedor | Simple y visible |
+| Haiku 5.5 clasifica; Sonnet investiga | Un solo modelo | Cada tarea paga lo que necesita |
+
+El notebook usa Sonnet 5.6 y n8n, Sonnet 5.5, porque algunas integraciones tardan en admitir modelos nuevos. Una evaluación hecha con uno **no** vale para el otro.
+
+## Riesgos conocidos
+
+| Riesgo | Estado |
+|---|---|
+| El filtro de promesas no reconoce una frase nueva | Aceptado en el piloto; se vigila con la muestra semanal |
+| La política está copiada en el notebook y en n8n | Mitigado: una prueba compara ambas. En producción debe haber una sola |
+| Los casos los escribió quien construyó el agente | Abierto: añadir casos reales del cliente |
+| Nadie firma a tiempo | Abierto: definir plazo y suplente |
+| Datos personales en el modelo | Abierto: aprobar campos, región y conservación antes de integrar |
+
+## Cómo cambiar algo
+
+1. Un plazo o una compensación: `REGLAS` en el notebook **y** el nodo *Política* en n8n.
+2. Un dato o sistema: nodo *Datos de prueba* o las constantes del notebook, sin cambiar la forma de la respuesta.
+3. Una instrucción, herramienta o modelo: un solo cambio y la evaluación completa después.
+4. Si cambia una decisión o un riesgo, se actualiza este archivo en el mismo cambio.
+
+## Qué está comprobado
+
+- 40 pruebas del notebook sin modelo y 41 comprobaciones del código de n8n.
+- Pendiente: evaluación con Claude, importación y ejecución en n8n, y cualquier prueba con datos reales.
