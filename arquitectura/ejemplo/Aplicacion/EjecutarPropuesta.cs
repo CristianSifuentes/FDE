@@ -8,10 +8,10 @@ public sealed class EjecutarPropuesta(IPropuestas propuestas, ICompensaciones co
 {
     public async Task<Operacion> Ejecutar(string id, CancellationToken ct = default)
     {
-        if (await propuestas.Buscar(id, ct) is not { } p) return new(false, "No existe esa propuesta.");
-        if (p.Estado is EstadoPropuesta.Ejecutada) return new(true);
-        if (p.Estado is EstadoPropuesta.NoEntregada) return new(false, p.MotivoDeNoEntrega!);
-        if (p.Estado is not EstadoPropuesta.Aprobada) return new(false, "Falta la aprobación de una persona.");
+        if (await propuestas.Buscar(id, ct) is not { Estado: var estado } p) return new(false, "No existe esa propuesta.");   // el estado se lee una vez: otro proceso puede cambiarlo
+        if (estado is EstadoPropuesta.Ejecutada) return new(true);
+        if (estado is EstadoPropuesta.NoEntregada) return new(false, p.MotivoDeNoEntrega!);
+        if (estado is not EstadoPropuesta.Aprobada) return new(false, "Falta la aprobación de una persona.");
 
         try
         {
