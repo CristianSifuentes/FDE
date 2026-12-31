@@ -61,4 +61,15 @@ context-engineering/recursos/
 prompt-engineering/clase-*/
 prompt-engineering/actualizados/
 arquitectura/recursos/
+RAG/recursos/
+/Agents/
+/Agents.zip
+
+# Repositorio aparte
+/HelloAgents/
+
+# Notas y datos personales: quedan en disco, no se publican
+/PROMPT-TERMINAL.md
+v3/Cristian_Sifuentes_CV-v3.pdf
+v3/fuentes/cv.py
 .DS_Store
