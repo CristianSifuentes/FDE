@@ -5,9 +5,29 @@ namespace Aplicacion;
 public interface IPedidos { Task<Pedido?> Buscar(string numero, string cliente, CancellationToken ct); }
 public interface IPropuestas
 {
-    /// <summary>Guarda la propuesta si el pedido no tiene otra viva. Devuelve null si ya la hay.</summary>
-    Task<Propuesta?> CrearSiNoHayViva(Func<string, Propuesta> crear, string pedido, CancellationToken ct);
+    /// <summary>Guarda la propuesta si ninguna otra ocupa el pedido. Devuelve null si ya la hay.</summary>
+    Task<Propuesta?> CrearSiElPedidoEstaLibre(Func<string, Propuesta> crear, string pedido, CancellationToken ct);
+    Task<Propuesta?> Buscar(string id, CancellationToken ct);
+    /// <summary>Lee, cambia y guarda como una sola operación. Devuelve false si no existe; si el cambio falla, no guarda nada.</summary>
+    Task<bool> Cambiar(string id, Action<Propuesta> cambio, CancellationToken ct);
 }
+
+/// <summary>Quien entrega el dinero, el cambio o el cupón.</summary>
+public interface ICompensaciones
+{
+    /// <summary>Con la misma clave entrega una sola vez, aunque se llame varias. Devuelve null si se entregó, o el motivo del rechazo.
+    /// El rechazo es definitivo para esa clave: repetirla nunca acaba en una entrega.</summary>
+    /// <exception cref="EntregaSinConfirmar">No se sabe si llegó a entregarse.</exception>
+    Task<string?> Entregar(string clave, string pedido, Compensacion tipo, decimal monto, CancellationToken ct);
+}
+public sealed class EntregaSinConfirmar(Exception? causa = null) : Exception("Entrega sin confirmar.", causa);
+
+/// <summary>El día de hoy en la zona de la tienda. Los plazos se cuentan con el calendario del cliente, no con el del servidor.</summary>
+public sealed class Calendario(TimeProvider reloj, TimeZoneInfo zona)
+{
+    public DateOnly Hoy => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(reloj.GetUtcNow(), zona).DateTime);
+}
+
 public interface IRegistro { void Anotar(string suceso, string detalle); }
 
 /// <summary>Un modelo de lenguaje, sin nombrar proveedor. Cada conversación guarda su propio historial.</summary>

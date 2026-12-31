@@ -3,7 +3,7 @@ namespace Dominio;
 // Reglas del negocio. Sin base de datos, sin red, sin modelo: solo C#.
 public enum Categoria { Danio, Demora, Otro }
 public enum Compensacion { Cambio, Reembolso, Cupon }
-public enum EstadoPropuesta { Pendiente, Aprobada, Rechazada, Ejecutada }
+public enum EstadoPropuesta { Pendiente, Aprobada, Rechazada, Ejecutada, NoEntregada }
 
 public sealed record Pedido(string Numero, string Cliente, decimal Valor, DateOnly Estimada, DateOnly? Entregado)
 {
@@ -39,36 +39,61 @@ public static class Politica
     };
 }
 
+/// <summary>El negocio no permite la operación. El mensaje se puede enseñar a quien firma.</summary>
+public sealed class ReglaIncumplida(string motivo) : InvalidOperationException(motivo);
+
 /// <summary>Una propuesta solo cambia de estado por sus métodos. Nadie puede saltarse la firma.</summary>
 public sealed class Propuesta(string id, Pedido pedido, Categoria categoria, Compensacion tipo, decimal monto)
 {
     public string Id { get; } = id;
-    public Pedido Pedido { get; } = pedido;
+    public Pedido Pedido { get; private set; } = pedido;
     public Categoria Categoria { get; } = categoria;
     public Compensacion Tipo { get; } = tipo;
     public decimal Monto { get; } = monto;
     public EstadoPropuesta Estado { get; private set; } = EstadoPropuesta.Pendiente;
     public string? Firma { get; private set; }
-    public bool Viva => Estado is EstadoPropuesta.Pendiente or EstadoPropuesta.Aprobada;
+    public string? RechazadaPor { get; private set; }
+    public string? MotivoDeRechazo { get; private set; }
+    public string? MotivoDeNoEntrega { get; private set; }
+    /// <summary>Un pedido se compensa una sola vez. Solo una propuesta rechazada deja sitio a otra.</summary>
+    public bool OcupaElPedido => Estado is not EstadoPropuesta.Rechazada;
 
-    public void Aprobar(string persona, DateOnly hoy)
+    // Comprobar el estado y cambiarlo es una sola operación. Entre servidores, este cerrojo no basta:
+    // en SQL, UPDATE … WHERE id = @id AND estado = @esperado, y seguir solo si cambió una fila.
+    readonly Lock _cerrojo = new();
+
+    /// <param name="actual">El pedido consultado ahora, no el que se guardó al proponer.</param>
+    public void Aprobar(string persona, Pedido actual, DateOnly hoy)
     {
-        Exigir(EstadoPropuesta.Pendiente); ArgumentException.ThrowIfNullOrWhiteSpace(persona);
-        var d = Politica.Evaluar(Pedido, Categoria, Tipo, Monto, hoy);   // el plazo pudo vencer mientras esperaba
-        if (!d.Permitido) throw new InvalidOperationException(d.Motivo);
-        (Estado, Firma) = (EstadoPropuesta.Aprobada, persona);
+        ArgumentException.ThrowIfNullOrWhiteSpace(persona);
+        lock (_cerrojo)
+        {
+            Exigir(EstadoPropuesta.Pendiente);
+            if ((actual.Numero, actual.Cliente) != (Pedido.Numero, Pedido.Cliente)) throw new ReglaIncumplida("El pedido no es el de la propuesta.");
+            var d = Politica.Evaluar(actual, Categoria, Tipo, Monto, hoy);   // el plazo pudo vencer mientras esperaba
+            if (!d.Permitido) throw new ReglaIncumplida(d.Motivo);
+            (Estado, Firma, Pedido) = (EstadoPropuesta.Aprobada, persona, actual);
+        }
     }
 
-    public void Rechazar(string persona)
+    public void Rechazar(string persona, string motivo)
     {
-        Exigir(EstadoPropuesta.Pendiente); ArgumentException.ThrowIfNullOrWhiteSpace(persona);
-        (Estado, Firma) = (EstadoPropuesta.Rechazada, persona);
+        ArgumentException.ThrowIfNullOrWhiteSpace(persona); ArgumentException.ThrowIfNullOrWhiteSpace(motivo);
+        lock (_cerrojo)
+        {
+            // Una aprobada no se rechaza: quizá ya se pagó. Una no entregada sí, y así el pedido queda libre.
+            if (Estado is not EstadoPropuesta.NoEntregada) Exigir(EstadoPropuesta.Pendiente);
+            (Estado, RechazadaPor, MotivoDeRechazo) = (EstadoPropuesta.Rechazada, persona, motivo);
+        }
     }
 
-    public void MarcarEjecutada() { Exigir(EstadoPropuesta.Aprobada); Estado = EstadoPropuesta.Ejecutada; }
+    /// <summary>Quien paga dijo que no, de forma definitiva. Falta que una persona cierre el caso.</summary>
+    public void MarcarNoEntregada(string motivo) { lock (_cerrojo) { Exigir(EstadoPropuesta.Aprobada); (Estado, MotivoDeNoEntrega) = (EstadoPropuesta.NoEntregada, motivo); } }
+
+    public void MarcarEjecutada() { lock (_cerrojo) { Exigir(EstadoPropuesta.Aprobada); Estado = EstadoPropuesta.Ejecutada; } }
 
     private void Exigir(EstadoPropuesta e)
     {
-        if (Estado != e) throw new InvalidOperationException($"La propuesta {Id} está {Estado}; se esperaba {e}.");
+        if (Estado != e) throw new ReglaIncumplida($"La propuesta {Id} está {Estado}; se esperaba {e}.");
     }
 }

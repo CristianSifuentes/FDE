@@ -5,7 +5,7 @@ namespace Aplicacion;
 public sealed record Respuesta(string Texto, bool Escalado, string Motivo = "");
 
 /// <summary>Caso de uso. El modelo elige el siguiente paso; el código decide qué está permitido.</summary>
-public sealed class AtenderReclamo(IModelo modelo, IPedidos pedidos, IPropuestas propuestas, IRegistro registro, TimeProvider reloj)
+public sealed class AtenderReclamo(IModelo modelo, IPedidos pedidos, IPropuestas propuestas, IRegistro registro, Calendario calendario)
 {
     public const int TopeDeVueltas = 6;
     const string Escalado = "Una persona del equipo de posventa continuará tu caso.";
@@ -45,7 +45,7 @@ public sealed class AtenderReclamo(IModelo modelo, IPedidos pedidos, IPropuestas
                 foreach (var ll in ((Paso.Usar)paso).Llamadas)
                 {
                     var r = await Atender(cliente, ll, creadas, ct);
-                    registro.Anotar(ll.Nombre, r.Error ? "rechazada" : "ejecutada");   // sin texto del cliente
+                    registro.Anotar(Existe(ll) ? ll.Nombre : "herramienta desconocida", r.Error ? "rechazada" : "ejecutada");   // sin texto del cliente ni del modelo
                     resultados.Add(r);
                 }
                 paso = await conversacion.Responder(resultados, ct);
@@ -58,11 +58,11 @@ public sealed class AtenderReclamo(IModelo modelo, IPedidos pedidos, IPropuestas
     {
         Resultado No(string motivo) => new(ll.Id, motivo, Error: true);
         string Dato(string k) => ll.Datos.GetValueOrDefault(k, "");
-        if (Menu.All(h => h.Nombre != ll.Nombre)) return No("Esa herramienta no existe.");
+        if (!Existe(ll)) return No("Esa herramienta no existe.");
 
         // Un pedido ajeno y uno inexistente reciben la misma respuesta.
         if (await pedidos.Buscar(Dato("numero"), cliente, ct) is not { } p) return No("No hay un pedido con ese número en la cuenta.");
-        var hoy = DateOnly.FromDateTime(reloj.GetUtcNow().UtcDateTime);
+        var hoy = calendario.Hoy;
         if (ll.Nombre == "consultar_pedido")
             return new(ll.Id, $"Pedido {p.Numero}: valor {p.Valor.ToString(CultureInfo.InvariantCulture)}, estimado {p.Estimada:yyyy-MM-dd}, entregado {p.Entregado?.ToString("yyyy-MM-dd") ?? "no"}, {p.DiasDeRetraso(hoy)} días de retraso.");
 
@@ -71,11 +71,13 @@ public sealed class AtenderReclamo(IModelo modelo, IPedidos pedidos, IPropuestas
         if (!decimal.TryParse(Dato("monto"), NumberStyles.Number, CultureInfo.InvariantCulture, out var monto)) return No("El monto no es un número.");
         var d = Politica.Evaluar(p, c, tipo, monto, hoy);
         if (!d.Permitido) return No(d.Motivo);
-        var nueva = await propuestas.CrearSiNoHayViva(id => new Propuesta(id, p, c, tipo, monto), p.Numero, ct);
-        if (nueva is null) return No("Ese pedido ya tiene una propuesta en curso.");
+        var nueva = await propuestas.CrearSiElPedidoEstaLibre(id => new Propuesta(id, p, c, tipo, monto), p.Numero, ct);
+        if (nueva is null) return No("Ese pedido ya tiene una compensación propuesta o entregada.");
         creadas.Add(nueva.Id);
         return new(ll.Id, $"Propuesta {nueva.Id} pendiente de aprobación.");
     }
+
+    static bool Existe(Llamada ll) => Menu.Any(h => h.Nombre == ll.Nombre);
 
     // El estado lo escribe el sistema, no el modelo.
     static string Pie(List<string> creadas) => creadas.Count == 0 ? "" : $"\n\nSolicitud {string.Join(", ", creadas)}: pendiente de aprobación de una persona.";

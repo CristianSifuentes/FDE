@@ -10,7 +10,7 @@ Une tres cursos de Platzi en un solo recorrido y lo aplica a sistemas con Claude
 
 **Con qué se hizo.** El resumen escrito de las 96 clases de los tres cursos, dos repositorios de ejemplo y documentación oficial. No vi los videos ni descargué las presentaciones. El texto es original; cuando una idea viene de una clase y no la comprobé, lo digo.
 
-**Qué se ejecutó.** El ejemplo en C# de `ejemplo/` compila y pasa 25 pruebas. Usa el paquete oficial de Anthropic contra un servidor simulado; no se hizo ninguna llamada real a Claude.
+**Qué se ejecutó.** El ejemplo en C# de `ejemplo/` compila y pasa 47 pruebas. Usa el paquete oficial de Anthropic contra un servidor simulado; no se hizo ninguna llamada real a Claude.
 
 ## Qué capítulo abrir según el problema
 
@@ -325,15 +325,16 @@ El dominio es la parte que seguiría siendo cierta si cambiaras de base de datos
 El error habitual es una clase con datos y ningún comportamiento, y la regla repetida en cinco sitios. En el ejemplo, una propuesta solo cambia de estado por sus métodos:
 
 ```csharp
-public void Aprobar(string persona, DateOnly hoy)
+public void Aprobar(string persona, Pedido actual, DateOnly hoy)
 {
     Exigir(EstadoPropuesta.Pendiente);
-    ArgumentException.ThrowIfNullOrWhiteSpace(persona);
-    var d = Politica.Evaluar(Pedido, Categoria, Tipo, Monto, hoy);   // el plazo pudo vencer
-    if (!d.Permitido) throw new InvalidOperationException(d.Motivo);
-    (Estado, Firma) = (EstadoPropuesta.Aprobada, persona);
+    var d = Politica.Evaluar(actual, Categoria, Tipo, Monto, hoy);   // el plazo pudo vencer
+    if (!d.Permitido) throw new ReglaIncumplida(d.Motivo);
+    (Estado, Firma, Pedido) = (EstadoPropuesta.Aprobada, persona, actual);
 }
 ```
+
+Aquí está resumido; el archivo añade el cerrojo y dos comprobaciones más.
 
 Nadie puede ejecutar sin firma, ni siquiera por error: no existe el camino.
 
@@ -417,12 +418,12 @@ API de pedidos       y puertos       y estados
 
 | Proyecto | Líneas | Contiene | Depende de |
 | --- | --- | --- | --- |
-| `Dominio` | 74 | Política, pedido y propuesta | Nada |
-| `Aplicacion` | 116 | Caso de uso y puertos | Dominio |
-| `Infraestructura` | 110 | Claude y almacenes en memoria | Aplicacion y el paquete Anthropic |
-| `Pruebas` | 122 | 25 pruebas y métricas | Todo |
+| `Dominio` | 99 | Política, pedido y propuesta | Nada |
+| `Aplicacion` | 215 | Tres casos de uso y puertos | Dominio |
+| `Infraestructura` | 138 | Claude y almacenes en memoria | Aplicacion y el paquete Anthropic |
+| `Pruebas` | 211 | 47 pruebas y métricas | Todo |
 
-Son 300 líneas en tres proyectos. Cada capa se justifica: las reglas mueven dinero, el proveedor cambia y el bucle debe probarse sin gastar.
+Son 452 líneas en tres proyectos. Cada capa se justifica: las reglas mueven dinero, el proveedor cambia y el bucle debe probarse sin gastar.
 
 ## Un caso de uso en C#
 
@@ -430,13 +431,13 @@ Una clase por operación, dependencias en el constructor y un método. No hace f
 
 ```csharp
 public sealed class AtenderReclamo(IModelo modelo, IPedidos pedidos, IPropuestas propuestas,
-                                   IRegistro registro, TimeProvider reloj)
+                                   IRegistro registro, Calendario calendario)
 {
     public async Task<Respuesta> Ejecutar(string cliente, string mensaje, CancellationToken ct) { … }
 }
 ```
 
-Muchos ejemplos usan MediatR. Desde la versión 13 exige elegir licencia: comprueba las condiciones. `TimeProvider` viene con .NET y permite probar plazos sin esperar 30 días.
+Muchos ejemplos usan MediatR. Desde la versión 13 exige elegir licencia: comprueba las condiciones. `TimeProvider` viene con .NET y permite probar plazos sin esperar 30 días. `Calendario` lo combina con la zona horaria de la tienda: con la hora del servidor, un reclamo de la noche del día 30 podía contarse como día 31.
 
 ## Cuándo no
 
@@ -611,12 +612,14 @@ Diseñar un proceso que espera días a una persona sin mantener nada abierto.
 
 ## La idea de fondo
 
-El modelo contesta en segundos; quien firma, mañana. Un gestor de procesos guarda en qué punto va cada caso y qué falta. No tiene por qué ser un producto: para un caso con cuatro estados basta una tabla y una clase.
+El modelo contesta en segundos; quien firma, mañana. Un gestor de procesos guarda en qué punto va cada caso y qué falta. No tiene por qué ser un producto: para un caso con cinco estados basta una tabla y una clase.
 
 ```text
-Pendiente --aprobar--> Aprobada --ejecutar--> Ejecutada
-    |
-    +------rechazar--> Rechazada
+Pendiente --aprobar--> Aprobada --se entrega-----> Ejecutada
+    |                      |
+    |                      +------el pago dice no-> NoEntregada
+    |                                                   |
+    +------rechazar--> Rechazada <-----rechazar---------+
 ```
 
 ## Cuándo comprar un motor
@@ -632,14 +635,33 @@ Si el cliente es una entidad pública, pregunta si exige BPMN 2.0: limita qué m
 ## Cinco preguntas que evitan sorpresas
 
 1. ¿Qué pasa si nadie firma? Plazo, suplente y qué se le dice al cliente.
-2. ¿Y si las condiciones cambian mientras espera? Por eso `Aprobar` vuelve a evaluar la política.
+2. ¿Y si las condiciones cambian mientras espera? Por eso `Aprobar` consulta otra vez el pedido y vuelve a evaluar la política.
 3. ¿Y si se ejecuta dos veces? Estado comprobado y clave de idempotencia en el pago.
-4. ¿Y si el pago sale y la respuesta se pierde? Consulta antes de repetir.
+4. ¿Y si el pago sale y la respuesta se pierde? Repite con la misma clave: quien paga la reconoce y no paga otra vez.
 5. ¿Qué ve quien firma? Un resumen escrito por el sistema con datos del sistema, no el argumento del modelo.
 
 ## Dos propuestas a la vez
 
-«Comprobar y luego guardar» falla cuando dos procesos lo hacen al mismo tiempo. En el ejemplo son una sola operación, y una prueba lanza 50 intentos simultáneos: se crea una propuesta. En una base de datos real, usa un índice único sobre las propuestas vivas de cada pedido.
+«Comprobar y luego guardar» falla cuando dos procesos lo hacen al mismo tiempo. En el ejemplo son una sola operación, y una prueba lanza 50 intentos simultáneos: se crea una propuesta. En una base de datos real, usa un índice único por pedido que excluya las propuestas rechazadas.
+
+**Un error que tuvo este ejemplo.** La primera versión solo miraba las propuestas pendientes y aprobadas. Al ejecutarse una, el pedido quedaba libre y se podía compensar otra vez: un pedido de 420.000 llegó a sumar 840.000. Las 25 pruebas de entonces no lo veían. Lo encontró el revisor de `../agentes/`. Pregunta siempre por el estado final, no solo por los intermedios.
+
+Firmar y ejecutar tienen el mismo riesgo: comprobar el estado y cambiarlo debe ser una sola operación. En el ejemplo es un cerrojo; entre varios servidores, un `UPDATE` condicionado al estado esperado.
+
+## Firmar y entregar, en el ejemplo
+
+`FirmarPropuesta` y `EjecutarPropuesta` son dos casos de uso aparte. El modelo no tiene ninguna herramienta que los llame.
+
+| Situación | Qué hace |
+| --- | --- |
+| Firma alguien sin permiso | Se niega y queda anotado |
+| El pedido cambió mientras esperaba | Decide con los datos de ahora |
+| Se pierde la respuesta del pago | Sigue aprobada; se repite con la misma clave |
+| El pago se rechaza | `NoEntregada`: una persona la cierra y el pedido queda libre |
+
+**Primero se paga y luego se anota.** Al revés, un corte dejaría como entregado algo que nadie recibió. A cambio hay que poder repetir sin pagar dos veces, y eso lo garantiza quien paga: compruébalo con tu proveedor.
+
+**Una aprobada no se puede rechazar.** Con la respuesta perdida, quizá ya se pagó; liberar el pedido permitiría pagar otra vez. Mi primera versión no tenía `NoEntregada`, y un pago rechazado dejaba el caso sin salida. Lo encontró el revisor.
 
 ## Guardar el estado o guardar la historia
 
@@ -816,7 +838,7 @@ La inestabilidad mide cuánto depende un módulo de otros. La abstracción, qué
 | Proyecto | Inestabilidad | Abstracción | Distancia |
 | --- | --- | --- | --- |
 | Dominio | 0,00 | 0,00 | **1,00** |
-| Aplicacion | 0,50 | 0,38 | 0,13 |
+| Aplicacion | 0,50 | 0,30 | 0,20 |
 | Infraestructura | 1,00 | 0,00 | 0,00 |
 
 El dominio obtiene la peor nota posible: muchos dependen de él y no tiene interfaces. La fórmula lo coloca en la «zona de dolor». ¿Hay que llenarlo de interfaces? **No.** Son reglas concretas, pequeñas y probadas. La señal es real, porque cambiarlo afecta a todos, pero la respuesta correcta son más pruebas, no más abstracción.

@@ -51,6 +51,32 @@ En `recursos/clean-architecture-example/`, del curso de Limpias:
 | Limpias 6 | Cada ciudad, una clase que hereda | Válido; en C# actual, una función o una tabla suele bastar |
 | Aplicada 19 | Un mensaje puede cancelarse sin más | Solo si aún no se ejecutó |
 
+## Correcciones del ejemplo (30 de diciembre de 2026)
+
+| Fallo | Arreglo |
+|---|---|
+| Un pedido ya compensado admitía otra propuesta | Solo una propuesta rechazada deja sitio a otra |
+| Dos firmas o dos ejecuciones simultáneas podían entrar | El estado se comprueba y se cambia bajo un cerrojo |
+| El plazo se contaba con la hora UTC | Se cuenta con la zona de la tienda, `Tienda.Zona` |
+| El registro guardaba nombres de herramienta inventados por el modelo | Solo nombres conocidos |
+
+Se añadieron ocho pruebas y se amplió otra. Cada arreglo, y cada regla que no tenía prueba, se rompió en una copia: las diez roturas ponen una prueba en rojo.
+
+**Decisiones de negocio confirmadas** el 30 de diciembre de 2026: una sola compensación por pedido y zona `America/Mexico_City`.
+
+## Firmar y ejecutar (30 de diciembre de 2026)
+
+Se añadieron `FirmarPropuesta` y `EjecutarPropuesta`, con pago simulado y 14 pruebas más: 47 en total. Las 16 roturas hechas en copias se detectan; dos de ellas detienen el programa de pruebas en vez de marcar una en rojo.
+
+El revisor encontró que un pago rechazado dejaba el caso sin salida. Se añadió el estado `NoEntregada` y, en la segunda pasada, respondió «LISTO».
+
+**Pendiente:**
+
+- La capa web: debe crear `Persona` a partir de la sesión y no exponer `EjecutarPropuesta` al cliente.
+- El proveedor de pagos real: tiene que reconocer la clave repetida, y su rechazo debe ser definitivo para esa clave.
+- La base de datos: los cerrojos solo sirven dentro de un proceso.
+- Confirmar que el número de pedido es único entre clientes.
+
 ## Sin verificar
 
 - El caso de Netflix de Limpias 8: el artículo original devolvió un error 403.
