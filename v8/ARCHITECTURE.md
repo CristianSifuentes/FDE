@@ -2,7 +2,7 @@
 
 Versión 8 · diciembre de 2026 · datos ficticios
 
-Acompaña al [plan estratégico v7](../v7/Plan-estrategico-FDE-v7.pdf): estaciones 6 Arquitectura y 9 Integrar y desplegar, anexos I y Q. Frente a la v7 cambian dos reglas: una compensación por pedido también en n8n, y plazos con el día de la tienda. El modelo y las cifras no cambian.
+Acompaña al [plan estratégico v8](Plan-estrategico-FDE-v8.pdf): estaciones 6 Arquitectura y 9 Integrar y desplegar, anexos I y Q. Frente a la v7 cambian dos reglas: una compensación por pedido también en n8n, y plazos con el día de la tienda. El modelo y las cifras no cambian.
 
 ## Propósito
 

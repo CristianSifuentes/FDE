@@ -1,6 +1,18 @@
-# Piloto FDE · versión 8
+# Plan FDE · versión 8
 
-Diciembre de 2026. Es una versión **técnica**: corrige dos reglas en el notebook y en el flujo de n8n. El plan, el resumen, el kit y el CV no cambian y siguen en la [v7](../v7/README.md).
+Diciembre de 2026. Corrige dos reglas en el notebook y en el flujo de n8n. El recorrido, los anexos, el modelo y las cifras son los de la [v7](../v7/README.md), que se conserva sin cambios.
+
+## Qué enviar a una empresa
+
+| Momento | Archivo |
+|---|---|
+| Primer contacto | [Resumen ejecutivo](Resumen-ejecutivo-FDE-v8.pdf), 2 páginas |
+| Reunión o propuesta | [Plan estratégico](Plan-estrategico-FDE-v8.pdf), 53 páginas: diez estaciones, kit y anexos A–Q |
+| Revisión técnica | [Arquitectura](ARCHITECTURE.md), [notebook](agente-reclamos-piloto-v8.ipynb), [flujo n8n](posventa-agente-reclamos-v8.n8n.json) y el [agente por capas en C#](../arquitectura/ejemplo) |
+| Trabajo con el cliente | [Kit en Excel](Kit-FDE-v8.xlsx), 20 hojas |
+| Perfil profesional | [CV en inglés](Cristian_Sifuentes_CV-v8.pdf) |
+
+En estos documentos cambian el nombre de la versión, los recuentos de pruebas y lo que dicen del flujo n8n y del ejemplo en C#. La tabla «Qué cambia en la v8» está en la página 21 del plan.
 
 ## Las dos reglas
 
@@ -45,7 +57,7 @@ Sin la tabla, el agente no propone nada y pasa el caso a una persona.
 
 ## Comprobar
 
-Desde esta carpeta. Si `.venv` no existe: `python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt`
+Desde esta carpeta. Si `.venv` no existe: `python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt -r fuentes/requirements.txt`
 
 | Qué | Comando | Resultado |
 |---|---|---|
@@ -55,6 +67,19 @@ Desde esta carpeta. Si `.venv` no existe: `python3.12 -m venv .venv && .venv/bin
 | Código de n8n | `node fuentes/probar_n8n.js` | 56 comprobaciones en verde |
 
 Ninguna tiene costo. Además, se rompió el código de 23 maneras en copias y las pruebas detectaron todas. Para evaluar con Claude, los comandos son los de la [v7](../v7/README.md#ejecutar), desde esta carpeta.
+
+## Regenerar documentos
+
+Desde `fuentes/`, de uno en uno (Google Chrome y macOS):
+
+```bash
+../.venv/bin/python plan.py        # plan
+../.venv/bin/python resumen.py     # resumen ejecutivo
+../.venv/bin/python cv.py          # CV
+../.venv/bin/python kit.py && ../.venv/bin/python kit_calcular.py   # kit; borra lo escrito a mano en Kit-FDE-v8.xlsx
+```
+
+`kit_calcular.py` se corre una sola vez tras `kit.py`.
 
 ## Sin comprobar
 
