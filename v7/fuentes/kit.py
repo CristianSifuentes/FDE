@@ -3,7 +3,7 @@ from openpyxl.styles import Font,PatternFill,Border,Side,Alignment
 from openpyxl.worksheet.datavalidation import DataValidation as DV
 from openpyxl.formatting.rule import CellIsRule,FormulaRule
 R=__import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__))))+"/"
-w=openpyxl.load_workbook(R+"Kit-FDE.xlsx")
+w=openpyxl.load_workbook(R+"v2/Kit-FDE.xlsx")
 BG,IN,LN,CR,MU="171716","2D2D29","4A4A44","EFE7D6","AAA394"
 V,A,Z,O,L="8FB08A","E2B84B","6C9BD2","E8695A","AB9BDC"
 fill=lambda c:PatternFill("solid",fgColor=c)

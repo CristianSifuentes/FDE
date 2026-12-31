@@ -87,7 +87,7 @@ How to run and regenerate everything: [v7/README.md](v7/README.md). The pilot us
 
 **v4:** [plan (PDF)](v4/Plan-estrategico-FDE-v4.pdf) · [kit](v4/Kit-FDE-v4.xlsx) · [README](v4/README.md). Kept unchanged.
 
-**v2:** [Plan v2 (PDF)](Plan-estrategico-FDE-v2.pdf) · [Kit (Excel)](Kit-FDE.xlsx) · [pilot notebook](agente-reclamos-piloto.ipynb) · [n8n workflow](posventa-agente-reclamos.n8n.json) · [CV](Cristian_Sifuentes_Final.pdf). Kept unchanged for reference.
+**v2:** [Plan v2 (PDF)](v2/Plan-estrategico-FDE-v2.pdf) · [Kit (Excel)](v2/Kit-FDE.xlsx) · [pilot notebook](v2/agente-reclamos-piloto.ipynb) · [n8n workflow](v2/posventa-agente-reclamos.n8n.json) · [CV](v2/Cristian_Sifuentes_Final.pdf). Kept unchanged for reference.
 
 ---
 
